@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Muaid — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-void: #050807;
+      --bg-elev: #0b100e;
+      --panel-bg: rgba(9, 13, 12, 0.80);
+      --panel-bg-hover: rgba(14, 20, 18, 0.90);
+      --border: rgba(190, 204, 198, 0.14);
+      --border-strong: rgba(52, 211, 153, 0.45);
+      --silver: #cbd5d1;
+      --muted: #7c8b85;
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.14);
+      --white: #f4f7f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 62% 28%, rgba(52, 211, 153, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, #040606 0%, var(--bg-void) 60%, #030504 100%);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 48px 48px, 48px 48px; }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-120%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
+    .micro-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(190, 204, 198, 0.036) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190, 204, 198, 0.036) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 26s linear infinite;
+    }
+    .micro-grid::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 180px;
+      background: linear-gradient(180deg, transparent 0%, rgba(52, 211, 153, 0.045) 50%, transparent 100%);
+      animation: scanSweep 11s ease-in-out infinite;
+    }
+
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      display: block;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 46% 44%, transparent 42%, rgba(2, 4, 3, 0.72) 100%);
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+    header, footer, button, a, input, textarea, select, .console-card, .ai-dock, .modal-backdrop, .mesh-bar {
+      pointer-events: auto;
+    }
+
+    .console-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .console-card:hover {
+      border-color: var(--border-strong);
+      background: var(--panel-bg-hover);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(52, 211, 153, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .top-bar {
+      background: rgba(5, 8, 7, 0.84);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .cv-btn {
+      background: linear-gradient(180deg, #f3f6f4 0%, #c9d5d0 100%);
+      color: #050807;
+      box-shadow: 0 0 18px rgba(244, 247, 245, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .cv-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(190, 204, 198, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190, 204, 198, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .pill-active {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.55) !important;
+      color: #d1fae5 !important;
+    }
+
+    /* Surgical crosshair cursor reticle (desktop fine pointer only) */
+    @media (hover: hover) and (pointer: fine) {
+      body.crosshair-on, body.crosshair-on a, body.crosshair-on button {
+        cursor: none;
+      }
+      #reticle {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+      #reticle-cross {
+        width: 24px;
+        height: 24px;
+        position: relative;
+      }
+      #reticle-cross::before,
+      #reticle-cross::after {
+        content: "";
+        position: absolute;
+        background: #34d399;
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+      }
+      #reticle-cross::before {
+        width: 1.5px;
+        height: 100%;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+      }
+      #reticle-cross::after {
+        height: 1.5px;
+        width: 100%;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+      }
+      #reticle-hud {
+        position: absolute;
+        left: 18px;
+        top: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        line-height: 1.25;
+        white-space: nowrap;
+        color: #9ca9a3;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+      }
+      #reticle-hud.severed {
+        color: #6ee7b7;
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #reticle { display: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #040606; }
+    ::-webkit-scrollbar-thumb { background: rgba(190, 204, 198, 0.24); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.55); }
+  </style>
+</head>
+<body class="crosshair-on selection:bg-emerald-400/25 selection:text-white">
+
+  <div class="micro-grid"></div>
+  <canvas id="neural-canvas" aria-label="Interactive Neuralink cuttable fiber mesh"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Surgical Crosshair Reticle + Live Telemetry -->
+  <div id="reticle">
+    <div id="reticle-cross"></div>
+    <div id="reticle-hud">
+      <div id="hud-coords">CROSSHAIR // 0, 0</div>
+      <div id="hud-status">SYNAPSE_STABLE</div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar fixed top-0 inset-x-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex flex-col shrink-0 leading-tight group">
+        <span class="font-mono text-sm sm:text-base font-semibold tracking-wider text-white group-hover:text-emerald-300 transition">ABDUL MUAID</span>
+        <span class="font-mono text-[10px] text-[#7c8b85] tracking-widest">NEURO-PORTFOLIO // SYS.01</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-[11px] tracking-wider text-[#9aa8a2]">
+        <a href="#hero" class="hover:text-white transition">[01 // WORK]</a>
+        <a href="#experience" class="hover:text-white transition">[02 // SYSTEMS]</a>
+        <a href="#skills" class="hover:text-white transition">[03 // TECH STACK]</a>
+        <a href="#figma" class="hover:text-white transition">[04 // FIGMA]</a>
+        <a href="#education" class="hover:text-white transition">[05 // ARCHIVE]</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="ai-toggle-top" type="button" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-[11px] font-mono text-[#d6dfd9] hover:border-emerald-400/50 hover:text-white transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          AI Search
+        </button>
+
+        <button id="download-cv-top" type="button" class="cv-btn inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="leading-none">
+            <span class="block text-xs font-semibold">Download CV</span>
+            <span class="block font-mono text-[9px] text-neutral-600 mt-0.5">PDF // 145 KB</span>
+          </span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-white/15 bg-white/5 text-[#cbd5d1] hover:text-white" aria-label="Menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#060908]/96 px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+        <a href="#hero" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[01 // WORK]</a>
+        <a href="#experience" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[02 // SYSTEMS]</a>
+        <a href="#skills" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[03 // STACK]</a>
+        <a href="#figma" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[04 // FIGMA]</a>
+        <a href="#education" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[05 // ARCHIVE]</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Docked Bio-Grid AI Assistant Panel (Desktop XL docked like mockup #4, Drawer on smaller screens) -->
+  <aside id="ai-dock" class="ai-dock hidden xl:flex flex-col fixed top-20 left-5 bottom-5 w-[310px] z-40 rounded-xl border border-white/14 bg-[#070b0a]/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+    <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span class="font-mono text-[11px] font-medium tracking-wider text-white">AI ASSISTANT // CV SEARCH</span>
+      </div>
+      <button id="ai-close-btn" type="button" class="xl:hidden text-[#8e9e97] hover:text-white p-1" aria-label="Close AI Search">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Search Input right at top (matching Bio-Grid Console layout) -->
+    <form id="ai-form" class="p-3 border-b border-white/10">
+      <div class="flex gap-1.5">
+        <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about Abdul's CV..."
+               class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-xs text-white placeholder-[#687570] focus:outline-none focus:border-emerald-400/60" />
+        <button type="submit" class="px-2.5 py-2 rounded-lg bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/25 font-mono text-[11px] shrink-0 transition">RUN</button>
+      </div>
+      <div class="mt-2.5 flex flex-col gap-1 font-mono text-[11px] text-[#9aa8a2]">
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="What is your tech stack?">[Core Stack]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Tell me about Eposmatic">[Eposmatic POS Role]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Show E-Commerce project">[E-Commerce Project]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Education history">[Education Summary]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="How can I contact you?">[Contact / WhatsApp]</button>
+      </div>
+    </form>
+
+    <!-- Indexed Readout Output -->
+    <div id="ai-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs leading-relaxed"></div>
+
+    <div class="px-4 py-2 border-t border-white/10 font-mono text-[10px] text-[#6d7c76] flex items-center justify-between bg-white/[0.015]">
+      <span>INDEXED: 100% // READY</span>
+      <span class="text-emerald-400">⌘K</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area (padded on XL to sit cleanly beside the docked AI console) -->
+  <main class="content-layer pt-16 xl:pl-[340px]">
+
+    <!-- HERO + 4-CARD SHOWCASE (Mirrors Bio-Grid Console layout) -->
+    <section id="hero" class="min-h-[calc(100vh-4rem)] max-w-[1140px] mx-auto px-4 sm:px-8 py-10 flex flex-col justify-between">
+      <!-- Subtle Neural Controls Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] text-[#8e9e97]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Move cursor across fibers to sever &amp; inspect synapses</span>
+        </div>
+
+        <div class="mesh-bar inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/12 bg-[#070b0a]/80 font-mono text-[10px]">
+          <button id="cut-toggle-btn" type="button" class="px-2 py-1 rounded border border-emerald-400/40 bg-emerald-400/12 text-emerald-300 transition">Cut Mode: <span id="cut-label">ON</span></button>
+          <button id="reknit-btn" type="button" class="px-2 py-1 rounded border border-white/15 text-[#cbd5d1] hover:text-white hover:border-white/35 transition">Reconnect All</button>
+        </div>
+      </div>
+
+      <!-- Hero Headline -->
+      <div class="my-auto py-12 sm:py-16">
+        <h1 class="text-5xl sm:text-7xl lg:text-[78px] font-bold tracking-tight text-white leading-[0.98] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+          Abdul Muaid
+        </h1>
+        <p class="mt-3 text-xl sm:text-2xl font-light text-[#b5c3bd] tracking-tight">
+          Full-Stack Web &amp; POS Systems
+        </p>
+        <div class="mt-4 font-mono text-[11px] text-[#7c8b85] tracking-wider uppercase flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span>ISLAMABAD, PK</span>
+          <span>•</span>
+          <span>PHP / JAVA / SPRING BOOT / MYSQL</span>
+          <span>•</span>
+          <span id="synapse-stat" class="text-emerald-400">SYS_ACTIVE</span>
+        </div>
+        <p class="mt-1.5 font-mono text-[10px] text-[#5e6c66] tracking-wider uppercase">
+          COMPUTER SCIENCE GRADUATE (CUST) • EPOSMATIC POS &amp; IT SUPPORT • MERN-STYLE INTERACTIVE CONSOLE
+        </p>
+      </div>
+
+      <!-- Signature 4-Card Row (Eposmatic POS, E-Commerce, FIGMA 01, FIGMA 02) -->
+      <div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Card 1 -->
+          <a href="#experience" class="console-card rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">Eposmatic POS</h2>
+                <span class="font-mono text-[9px] text-emerald-400 shrink-0">LIVE</span>
+              </div>
+              <p class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Data Entry &amp; IT Support Specialist (2025 – Present). POS setup &amp; remote troubleshooting.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">POS Support</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">IT Support</span>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#projects" class="console-card rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">E-Commerce System</h2>
+                <span class="font-mono text-[9px] text-[#9aa8a2] shrink-0">FYP</span>
+              </div>
+              <p class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Full-stack platform with auth, role-based access, CRUD, and responsive admin dashboard.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">PHP</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Spring Boot</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">MySQL</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Quick Preview of Figma 01 -->
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">FIGMA 01 • Aitemaad</h2>
+                <span class="font-mono text-[9px] text-emerald-400/80 shrink-0">SLOT</span>
+              </div>
+              <p id="hero-figma-1-desc" class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Reserved space for your first Figma design link &amp; prototype notes.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
+                </div>
+          </a>
+
+          <!-- Card 4: Quick Preview of Figma 02 -->
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">FIGMA 02 • ClipWave YT</h2>
+                <span class="font-mono text-[9px] text-emerald-400/80 shrink-0">SLOT</span>
+              </div>
+              <p id="hero-figma-2-desc" class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Reserved space for your second Figma design link &amp; case study.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
+              </div>
+          </a>
+        </div>
+
+        <!-- Bottom-left WhatsApp Bar (matching mockup #4) -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <a href="https://wa.me/923335510609?text=Hi%20Abdul%20Muaid%2C%20I%20viewed%20your%20Bio-Grid%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-emerald-400/35 bg-[#0a1712]/90 text-emerald-300 hover:bg-emerald-500/20 hover:text-white font-mono text-xs transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            <span>WhatsApp // Contact Abdul</span>
+          </a>
+
+          <span class="font-mono text-[11px] text-[#6d7c76]">abdulmuaid786@gmail.com • +92 333 5510609</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & SYSTEMS SECTION -->
+    <section id="experience" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="mb-8">
+        <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[02 // SYSTEMS &amp; EXPERIENCE]</span>
+        <h2 class="text-3xl font-bold text-white mt-1.5">Operational &amp; Engineering Experience</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <article class="console-card rounded-xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">2025 – Present</span>
+            <span class="font-mono text-[10px] text-[#7c8b85]">FULL-TIME</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Data Entry &amp; IT Support Specialist</h3>
+          <p class="text-sm text-emerald-300/90 mt-0.5">Eposmatic (POS Software Company)</p>
+          <ul class="mt-4 space-y-2 text-sm text-[#b9c6c0] leading-relaxed">
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Provide technical support and troubleshoot POS software issues.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Configure POS systems, users, products, printers, and system settings.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Perform accurate data entry and maintain business records.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Support customers remotely and coordinate with technical teams.</span></li>
+          </ul>
+        </article>
+
+        <article class="console-card rounded-xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded border border-white/15 bg-white/5 text-[#d1dad6]">Apr 2024 – Aug 2024</span>
+            <span class="font-mono text-[10px] text-[#7c8b85]">INTERNSHIP</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Software Developer Intern</h3>
+          <p class="text-sm text-[#9aa8a2] mt-0.5">Backend &amp; Web Development</p>
+          <ul class="mt-4 space-y-2 text-sm text-[#b9c6c0] leading-relaxed">
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Developed backend modules using Core PHP and MySQL.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Built CRUD functionality and responsive admin dashboards.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Assisted in testing, debugging, and deployment.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT SECTION -->
+    <section id="projects" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-12">
+      <article class="console-card rounded-2xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-[10px] px-2.5 py-1 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 uppercase">Final Year Project</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mt-3">E-Commerce Management System</h3>
+          <p class="mt-3 text-sm text-[#b9c6c0] leading-relaxed">
+            Developed a full-stack e-commerce management system with secure authentication, role-based access, and an admin dashboard. Built responsive user interfaces, implemented CRUD operations, integrated MySQL databases, and developed backend functionality using Core PHP and Spring Boot. Contributed to database design, testing, debugging, and deployment.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">PHP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Java</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Spring Boot</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">MySQL</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">HTML5</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">CSS3</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">JavaScript</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-white/12 bg-[#040706]/95 overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-white/10 font-mono text-[10px] text-[#7c8b85] flex items-center justify-between">
+              <span>system.spec.ts</span>
+              <span class="text-emerald-400">READY</span>
+            </div>
+            <pre class="p-4 text-[11px] font-mono leading-relaxed text-[#c9d5d0] overflow-x-auto"><code><span class="text-emerald-400">export const</span> fyp = {
+  name: <span class="text-white">"E-Commerce Management"</span>,
+  auth: <span class="text-white">"Role-Based Access"</span>,
+  backend: [<span class="text-white">"Core PHP"</span>, <span class="text-white">"Spring Boot"</span>],
+  db: <span class="text-white">"MySQL"</span>,
+  ui: [<span class="text-white">"HTML5"</span>, <span class="text-white">"JS"</span>, <span class="text-white">"Tailwind"</span>],
+  panel: <span class="text-white">"Admin Dashboard + CRUD"</span>
+};</code></pre>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION (Upgraded Bio-Grid Matrix + Interactive Inspector) -->
+    <section id="skills" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[03 // TECH STACK &amp; CORE]</span>
+          <h2 class="text-3xl font-bold text-white mt-1.5">Technical &amp; Core Skills</h2>
+          <p class="text-xs sm:text-sm text-[#8e9e97] mt-1">Click any skill to inspect where it's applied across Abdul's CV, or filter by domain.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <input id="skill-search" type="text" placeholder="Filter skills..."
+                   class="w-40 sm:w-44 pl-3 pr-3 py-1.5 rounded-lg bg-[#050807] border border-white/15 text-xs font-mono text-white placeholder-[#5e6c66] focus:outline-none focus:border-emerald-400/60" />
+          </div>
+          <div id="skill-filters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="all" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] pill-active transition">All</button>
+            <button type="button" data-filter="Languages" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Languages</button>
+            <button type="button" data-filter="Frameworks" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Frameworks</button>
+            <button type="button" data-filter="Database" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Database</button>
+            <button type="button" data-filter="Tools" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Tools</button>
+            <button type="button" data-filter="Core Skills" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Core</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Counters Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5 font-mono">
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">LANGUAGES</span>
+          <span class="text-sm font-semibold text-white">05</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">FRAMEWORKS</span>
+          <span class="text-sm font-semibold text-white">02</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">DATABASE</span>
+          <span class="text-sm font-semibold text-white">01</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">TOOLS</span>
+          <span class="text-sm font-semibold text-white">06</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between col-span-2 sm:col-span-1">
+          <span class="text-[10px] text-[#7c8b85]">CORE OPS</span>
+          <span class="text-sm font-semibold text-emerald-400">07</span>
+        </div>
+      </div>
+
+      <!-- Grouped Bio-Grid Skills Matrix -->
+      <div id="skills-container" class="space-y-4"></div>
+
+      <!-- Interactive Skill Telemetry Inspector -->
+      <div id="skill-inspector" class="mt-4 console-card rounded-xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-emerald-400/25">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 font-mono text-[10px] text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="insp-cat">SELECTED // SYSTEM_READY</span>
+          </div>
+          <p id="insp-title" class="text-sm font-semibold text-white mt-0.5">Select any skill chip above to inspect CV context</p>
+          <p id="insp-detail" class="text-xs text-[#8e9e97] mt-0.5">All 21 skills are directly verified from Abdul Muaid's uploaded CV.</p>
+        </div>
+        <button id="insp-ask-ai" type="button" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg font-mono text-[11px] border border-emerald-400/40 bg-emerald-400/12 text-emerald-300 hover:bg-emerald-400/22 transition">
+          [ Ask AI About Skill ]
+        </button>
+      </div>
+    </section>
+
+    <!-- EDITABLE FIGMA DESIGN SHOWCASE -->
+    <section id="figma" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[04 // FIGMA SLOTS]</span>
+          <h2 class="text-3xl font-bold text-white mt-1.5">Figma Design Showcase</h2>
+          <p class="text-sm text-[#8e9e97] mt-1">Live web designs created in Figma and deployed on Netlify.</p>
+        </div>
+        <button id="toggle-slot-3-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-lg font-mono text-[11px] border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition">
+          + Add 3rd Figma Slot
+        </button>
+      </div>
+
+      <div id="figma-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="mb-8">
+        <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[05 // ARCHIVE]</span>
+        <h2 class="text-3xl font-bold text-white mt-1.5">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2020 – 2024</span>
+          <h3 class="text-base font-bold text-white mt-2">Capital University of Science &amp; Technology</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ADP in Computer Science</p>
+        </div>
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2018 – 2020</span>
+          <h3 class="text-base font-bold text-white mt-2">Punjab Group of Colleges</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ACS</p>
+        </div>
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2016 – 2018</span>
+          <h3 class="text-base font-bold text-white mt-2">Islamabad Model College for Boys F-8/4</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ICS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-[1140px] mx-auto px-4 sm:px-8 pt-6 pb-16">
+      <div class="console-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] text-emerald-400">// DIRECT_CHANNELS</p>
+          <p class="text-lg font-bold text-white mt-1">Open for software development &amp; IT/POS support roles.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+          <a href="mailto:abdulmuaid786@gmail.com" class="px-3.5 py-2 rounded-lg border border-white/15 bg-white/5 text-[#d6dfd9] hover:text-white hover:border-white/35 transition">abdulmuaid786@gmail.com</a>
+          <a href="https://wa.me/923335510609" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition">+92 333 5510609</a>
+          <a href="https://www.linkedin.com/in/abdul-muaid-819646392" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-white/15 bg-white/5 text-[#d6dfd9] hover:text-white hover:border-white/35 transition">LinkedIn ↗</a>
+        </div>
+      </div>
+      <p class="text-center font-mono text-[10px] text-[#5c6a64] mt-5">© 2026 Abdul Muaid — Bio-Grid Console Portfolio</p>
+    </footer>
+  </main>
+
+  <!-- Modal for Editing Figma Slots -->
+  <div id="figma-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-white/18 bg-[#090e0c] p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="figma-modal-title" class="text-base font-mono font-semibold text-white">CONFIGURE FIGMA SLOT</h3>
+        <button id="figma-modal-close" type="button" class="text-[#8e9e97] hover:text-white p-1" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="figma-form" class="space-y-3.5">
+        <input type="hidden" id="figma-slot-id" />
+        <div>
+          <label for="figma-title-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Design Title</label>
+          <input id="figma-title-input" type="text" required placeholder="e.g. POS Interface System" class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+        </div>
+        <div>
+          <label for="figma-tag-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Tag</label>
+          <input id="figma-tag-input" type="text" placeholder="e.g. UI/UX • Prototype" class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+        </div>
+        <div>
+          <label for="figma-desc-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Summary</label>
+          <textarea id="figma-desc-input" rows="2" placeholder="Brief summary of the design..." class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60"></textarea>
+        </div>
+        <div>
+          <label for="figma-url-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Figma URL (Optional)</label>
+          <input id="figma-url-input" type="url" placeholder="https://www.figma.com/design/..." class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="figma-reset-btn" type="button" class="text-[11px] font-mono text-rose-400 hover:text-rose-300">Reset Slot</button>
+          <div class="flex gap-2">
+            <button id="figma-cancel-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs border border-white/15 text-[#cbd5d1] hover:text-white">Cancel</button>
+            <button type="submit" class="cv-btn px-4 py-2 rounded-lg text-xs font-semibold">Save Design</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Icon Button (Right Side) -->
+  <a href="https://wa.me/923335510609?text=Hi%20Abdul%20Muaid%2C%20I%20viewed%20your%20Bio-Grid%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+92 333 5510609)"
+     class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-500 text-[#03120b] hover:bg-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.45)] hover:scale-105 transition-all flex items-center justify-center">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+  </a>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg font-mono text-[11px] bg-[#0a120f]/95 border border-emerald-400/40 text-emerald-200 shadow-xl opacity-0 pointer-events-none transition-opacity duration-250"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED ORIGINAL CV PDF DOWNLOAD
+    // =========================================================================
+
+    function downloadCV() {
+      const a = document.createElement("a");
+      a.href = "Abdul_Muaid_CV.pdf";
+      a.download = "Abdul_Muaid_CV.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("DOWNLOADING Abdul_Muaid_CV.pdf");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2200);
+    }
+
+    document.getElementById("download-cv-top").addEventListener("click", downloadCV);
+
+    // Mobile nav
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
+    });
+
+    // =========================================================================
+    // 2. BIO-GRID NEURALINK CUTTABLE FIBER MESH ENGINE
+    //    Metallic silver synaptic fibers & bundles that SEVER around the cursor
+    // =========================================================================
+    const canvas = document.getElementById("neural-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let nodes = [];
+    let fibers = [];
+    let sparks = [];
+    let pulses = [];
+    let ambient = [];
+
+    let pointer = { x: -9999, y: -9999, px: -9999, py: -9999, vx: 0, vy: 0, active: false };
+    let cutEnabled = true;
+    const CUT_RADIUS = 88;
+    const REKNIT_MS = 2400;
+
+    function buildNetwork() {
+      nodes = [];
+      fibers = [];
+      sparks = [];
+
+      const isMobile = W < 700;
+      const count = isMobile ? 42 : 68;
+      // Spread synaptic hubs organically, weighting nicely into the right-center visual field
+      const hubCenters = isMobile
+        ? [{ x: W * 0.5, y: H * 0.35 }]
+        : [
+            { x: W * 0.56, y: H * 0.32 },
+            { x: W * 0.24, y: H * 0.26 },
+            { x: W * 0.72, y: H * 0.22 },
+            { x: W * 0.44, y: H * 0.58 }
+          ];
+
+      hubCenters.forEach(c => {
+        nodes.push({
+          x: c.x, y: c.y, hx: c.x, hy: c.y, vx: 0, vy: 0, r: 2.9, hub: true, glow: 0.35,
+          phaseX: Math.random() * Math.PI * 2, phaseY: Math.random() * Math.PI * 2,
+          amp: 14 + Math.random() * 12, freq: 0.00045 + Math.random() * 0.00025
+        });
+      });
+
+      for (let i = hubCenters.length; i < count; i++) {
+        const x = (0.04 + Math.random() * 0.92) * W;
+        const y = (0.06 + Math.random() * 0.88) * H;
+        nodes.push({
+          x, y, hx: x, hy: y, vx: 0, vy: 0, r: Math.random() * 1.4 + 0.9, hub: false, glow: 0,
+          phaseX: Math.random() * Math.PI * 2, phaseY: Math.random() * Math.PI * 2,
+          amp: 10 + Math.random() * 18, freq: 0.00038 + Math.random() * 0.00038
+        });
+      }
+
+      // Ambient drifting depth particles
+      ambient = [];
+      const ambCount = isMobile ? 28 : 56;
+      for (let i = 0; i < ambCount; i++) {
+        ambient.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 + 0.4,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.18 - Math.random() * 0.32,
+          a: Math.random() * 0.28 + 0.08
+        });
+      }
+
+      const maxDist = isMobile ? 165 : 230;
+      const seen = new Set();
+
+      for (let i = 0; i < nodes.length; i++) {
+        // Connect each node to nearest 2–4 neighbors for sleek neural branching
+        const dists = [];
+        for (let j = 0; j < nodes.length; j++) {
+          if (i === j) continue;
+          const d = Math.hypot(nodes[j].hx - nodes[i].hx, nodes[j].hy - nodes[i].hy);
+          if (d < maxDist) dists.push({ j, d });
+        }
+        dists.sort((a, b) => a.d - b.d);
+        const take = nodes[i].hub ? 6 : 3;
+        for (let k = 0; k < Math.min(take, dists.length); k++) {
+          const j = dists[k].j;
+          const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+
+          // Each main neural link carries 1–3 ultra-fine parallel metallic fiber strands (Bio-Grid Console signature)
+          const isBundle = (nodes[i].hub || nodes[j].hub || Math.random() < 0.28);
+          fibers.push({
+            a: i,
+            b: j,
+            d0: dists[k].d,
+            strands: isBundle ? 3 : 1,
+            curve: (Math.random() - 0.5) * 34,
+            severed: false,
+            severedAt: 0,
+            alpha: 1
+          });
+        }
+      }
+
+      // Seed continuously traveling neural signal pulses along random fibers
+      pulses = [];
+      const pulseCount = Math.min(isMobile ? 12 : 24, fibers.length);
+      for (let i = 0; i < pulseCount; i++) {
+        pulses.push({
+          fi: Math.floor(Math.random() * fibers.length),
+          t: Math.random(),
+          speed: 0.0045 + Math.random() * 0.0065,
+          dir: Math.random() < 0.5 ? 1 : -1,
+          emerald: Math.random() < 0.58
+        });
+      }
+    }
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNetwork();
+    }
+
+    window.addEventListener("resize", () => {
+      clearTimeout(window.__rsT);
+      window.__rsT = setTimeout(resize, 130);
+    });
+
+    function reconnectAll() {
+      fibers.forEach(f => { f.severed = false; f.severedAt = 0; f.alpha = 1; });
+      nodes.forEach(n => { n.vx += (n.hx - n.x) * 0.14; n.vy += (n.hy - n.y) * 0.14; n.glow = 0.7; });
+      showToast("ALL SYNAPSES RECONNECTED");
+    }
+
+    // Distance from point P to segment AB
+    function ptSegDist(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return { d: Math.hypot(px - x1, py - y1), mx: x1, my: y1 };
+      let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      const mx = x1 + t * dx, my = y1 + t * dy;
+      return { d: Math.hypot(px - mx, py - my), mx, my };
+    }
+
+    const reticle = document.getElementById("reticle");
+    const hudCoords = document.getElementById("hud-coords");
+    const hudStatus = document.getElementById("hud-status");
+    const hudContainer = document.getElementById("reticle-hud");
+    const synapseStat = document.getElementById("synapse-stat");
+
+    window.addEventListener("pointermove", (e) => {
+      pointer.px = pointer.active ? pointer.x : e.clientX;
+      pointer.py = pointer.active ? pointer.y : e.clientY;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.vx = pointer.x - pointer.px;
+      pointer.vy = pointer.y - pointer.py;
+      pointer.active = true;
+
+      if (reticle) {
+        reticle.style.left = e.clientX + "px";
+        reticle.style.top = e.clientY + "px";
+        hudCoords.textContent = `CROSSHAIR // ${Math.round(e.clientX)}, ${Math.round(e.clientY)}`;
+      }
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => { pointer.active = false; });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      for (const n of nodes) {
+        const dx = n.x - e.clientX, dy = n.y - e.clientY;
+        const d = Math.hypot(dx, dy);
+        if (d < 230 && d > 1) {
+          const s = (1 - d / 230) * 11;
+          n.vx += (dx / d) * s;
+          n.vy += (dy / d) * s;
+          n.glow = Math.min(1, n.glow + 0.8);
+        }
+      }
+    });
+
+    const cutBtn = document.getElementById("cut-toggle-btn");
+    const cutLabel = document.getElementById("cut-label");
+    cutBtn.addEventListener("click", () => {
+      cutEnabled = !cutEnabled;
+      cutLabel.textContent = cutEnabled ? "ON" : "OFF";
+      if (!cutEnabled) reconnectAll();
+    });
+    document.getElementById("reknit-btn").addEventListener("click", reconnectAll);
+
+    let rafId = null;
+    function tick(now) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Slow ambient depth particles drifting upward
+      for (const p of ambient) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; }
+        if (p.x < -8) p.x = W + 8;
+        if (p.x > W + 8) p.x = -8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 212, 202, ${p.a})`;
+        ctx.fill();
+      }
+
+      let severedCount = 0;
+
+      // Update nodes (continuous living orbital drift + elastic hover + recoil)
+      for (const n of nodes) {
+        const targetX = n.hx + Math.sin(now * n.freq + n.phaseX) * n.amp;
+        const targetY = n.hy + Math.cos(now * n.freq * 0.85 + n.phaseY) * n.amp;
+        if (pointer.active) {
+          const dx = n.x - pointer.x, dy = n.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 130 && d > 0.5) {
+            const t = 1 - d / 130;
+            n.vx += (dx / d) * t * 1.4;
+            n.vy += (dy / d) * t * 1.4;
+            n.glow = Math.max(n.glow, t * 0.9);
+          }
+        }
+        n.vx += (targetX - n.x) * 0.026;
+        n.vy += (targetY - n.y) * 0.026;
+        n.vx *= 0.88;
+        n.vy *= 0.88;
+        n.x += n.vx;
+        n.y += n.vy;
+        n.glow *= 0.95;
+      }
+
+      // Draw & sever synaptic fiber bundles
+      for (const f of fibers) {
+        const n1 = nodes[f.a], n2 = nodes[f.b];
+        const dx = n2.x - n1.x, dy = n2.y - n1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len; // normal for curved bundle strands
+
+        if (f.severed) {
+          severedCount++;
+          // Gracefully reconnect once cursor leaves and timer expires
+          if (now - f.severedAt > REKNIT_MS) {
+            const seg = ptSegDist(pointer.x, pointer.y, n1.x, n1.y, n2.x, n2.y);
+            if (!pointer.active || seg.d > CUT_RADIUS * 1.25) {
+              f.severed = false;
+              f.alpha = 0.08;
+            }
+          }
+          // Draw severed recoiled fiber stubs (classic Bio-Grid Console look!)
+          if (f.severed) {
+            const stub = 0.28;
+            for (let s = 0; s < f.strands; s++) {
+              const off = (s - (f.strands - 1) / 2) * 3.8;
+              ctx.beginPath();
+              ctx.moveTo(n1.x, n1.y);
+              ctx.lineTo(n1.x + dx * stub + nx * off, n1.y + dy * stub + ny * off);
+              ctx.strokeStyle = "rgba(186, 205, 198, 0.24)";
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.moveTo(n2.x, n2.y);
+              ctx.lineTo(n2.x - dx * stub + nx * off, n2.y - dy * stub + ny * off);
+              ctx.strokeStyle = "rgba(186, 205, 198, 0.24)";
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+          continue;
+        }
+
+        // Sever link cleanly when cursor cuts inside it
+        if (cutEnabled && pointer.active) {
+          const hit = ptSegDist(pointer.x, pointer.y, n1.x, n1.y, n2.x, n2.y);
+          if (hit.d < CUT_RADIUS * 0.56) {
+            f.severed = true;
+            f.severedAt = now;
+            severedCount++;
+            // Kick both nodes apart subtly for elastic snap feeling
+            n1.vx -= (dx / len) * 2.2;
+            n1.vy -= (dy / len) * 2.2;
+            n2.vx += (dx / len) * 2.2;
+            n2.vy += (dy / len) * 2.2;
+            for (let sp = 0; sp < 3; sp++) {
+              sparks.push({
+                x: hit.mx,
+                y: hit.my,
+                vx: (Math.random() - 0.5) * 2.4,
+                vy: (Math.random() - 0.5) * 2.4,
+                life: 1
+              });
+            }
+            continue;
+          }
+        }
+
+        if (f.alpha < 1) f.alpha = Math.min(1, f.alpha + 0.045);
+
+        // Draw curved metallic silver parallel fiber strands
+        const cxMid = (n1.x + n2.x) * 0.5 + nx * f.curve * 0.35;
+        const cyMid = (n1.y + n2.y) * 0.5 + ny * f.curve * 0.35;
+
+        for (let s = 0; s < f.strands; s++) {
+          const off = (s - (f.strands - 1) / 2) * 3.2;
+          const isCenter = s === Math.floor(f.strands / 2);
+          ctx.beginPath();
+          ctx.moveTo(n1.x, n1.y);
+          ctx.quadraticCurveTo(cxMid + nx * off, cyMid + ny * off, n2.x, n2.y);
+          ctx.strokeStyle = isCenter
+            ? `rgba(202, 218, 212, ${0.22 * f.alpha})`
+            : `rgba(148, 168, 160, ${0.13 * f.alpha})`;
+          ctx.lineWidth = isCenter ? 0.95 : 0.65;
+          ctx.stroke();
+        }
+      }
+
+      // Draw crisp metallic synaptic junction nodes
+      for (const n of nodes) {
+        if (n.glow > 0.15 || n.hub) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + (n.hub ? 5.5 : 3), 0, Math.PI * 2);
+          ctx.fillStyle = n.glow > 0.35
+            ? `rgba(52, 211, 153, ${0.18 * n.glow})`
+            : `rgba(200, 216, 210, ${n.hub ? 0.1 : 0.08})`;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.glow > 0.45 ? "#6ee7b7" : (n.hub ? "#e2eae6" : "#97a8a1");
+        ctx.fill();
+      }
+
+      // Draw continuously traveling Neuralink electrical impulses along intact fibers
+      for (const p of pulses) {
+        if (fibers.length === 0) break;
+        const f = fibers[p.fi];
+        if (!f || f.severed) {
+          p.fi = Math.floor(Math.random() * fibers.length);
+          p.t = p.dir > 0 ? 0 : 1;
+          continue;
+        }
+        p.t += p.speed * p.dir;
+        if (p.t > 1 || p.t < 0) {
+          p.fi = Math.floor(Math.random() * fibers.length);
+          p.dir = Math.random() < 0.5 ? 1 : -1;
+          p.t = p.dir > 0 ? 0 : 1;
+          continue;
+        }
+        const n1 = nodes[f.a], n2 = nodes[f.b];
+        const dx = n2.x - n1.x, dy = n2.y - n1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const cxMid = (n1.x + n2.x) * 0.5 + nx * f.curve * 0.35;
+        const cyMid = (n1.y + n2.y) * 0.5 + ny * f.curve * 0.35;
+        const u = 1 - p.t;
+        const px = u * u * n1.x + 2 * u * p.t * cxMid + p.t * p.t * n2.x;
+        const py = u * u * n1.y + 2 * u * p.t * cyMid + p.t * p.t * n2.y;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.emerald ? "rgba(52, 211, 153, 0.24)" : "rgba(226, 238, 232, 0.20)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = p.emerald ? "rgba(110, 231, 183, 0.95)" : "rgba(244, 248, 246, 0.92)";
+        ctx.fill();
+      }
+
+      // Draw crisp emerald cut sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 0.045;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(110, 231, 183, ${s.life})`;
+        ctx.fill();
+      }
+
+      // Update live telemetry HUD
+      if (severedCount > 0) {
+        hudStatus.textContent = `LINK_SEVERED // ${severedCount} DISCONNECTED`;
+        hudContainer.classList.add("severed");
+        synapseStat.textContent = `SYNAPSE_CUT (${severedCount})`;
+      } else {
+        hudStatus.textContent = "SYNAPSE_STABLE";
+        hudContainer.classList.remove("severed");
+        synapseStat.textContent = "SYS_ACTIVE";
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    resize();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+
+    // =========================================================================
+    // 3. UPGRADED TECHNICAL & CORE SKILLS MATRIX + LIVE INSPECTOR
+    // =========================================================================
+    const SKILLS = [
+      { name: "PHP", cat: "Languages", badge: "BACKEND", context: "Core PHP backend modules, CRUD operations, and admin dashboards (Internship & E-Commerce FYP)." },
+      { name: "JavaScript", cat: "Languages", badge: "FRONTEND", context: "Dynamic client-side interactivity and responsive UI workflows (E-Commerce FYP & web apps)." },
+      { name: "HTML5", cat: "Languages", badge: "MARKUP", context: "Semantic, structured markup for responsive web interfaces and admin panels." },
+      { name: "CSS3", cat: "Languages", badge: "STYLING", context: "Responsive styling, layouts, and clean cross-device UI design." },
+      { name: "Java", cat: "Languages", badge: "BACKEND", context: "Object-oriented backend logic powering the Spring Boot layer in the E-Commerce FYP." },
+      { name: "Spring Boot", cat: "Frameworks", badge: "API / MVC", context: "Backend service functionality and application logic for the E-Commerce Management System (FYP)." },
+      { name: "Tailwind CSS", cat: "Frameworks", badge: "UI SYSTEM", context: "Utility-first responsive frontend styling used in the E-Commerce Management System (FYP)." },
+      { name: "MySQL", cat: "Database", badge: "RDBMS", context: "Database design, schema integration, and CRUD operations (Internship & E-Commerce FYP)." },
+      { name: "Visual Studio Code", cat: "Tools", badge: "EDITOR", context: "Primary lightweight IDE for PHP, JavaScript, HTML/CSS, and Tailwind workflows." },
+      { name: "IntelliJ IDEA", cat: "Tools", badge: "JAVA IDE", context: "Development environment for Java and Spring Boot backend modules." },
+      { name: "Git", cat: "Tools", badge: "VCS", context: "Source control, versioning, and collaborative codebase tracking." },
+      { name: "XAMPP", cat: "Tools", badge: "LOCAL STACK", context: "Local Apache & MySQL server stack for Core PHP development and testing." },
+      { name: "phpMyAdmin", cat: "Tools", badge: "DB ADMIN", context: "Browser-based MySQL schema management, queries, and database debugging." },
+      { name: "Microsoft Office", cat: "Tools", badge: "DOCS / DATA", context: "Accurate record keeping, documentation, and daily data entry workflows." },
+      { name: "POS Support", cat: "Core Skills", badge: "EPOSMATIC", context: "Configuring POS systems, users, products, printers, and live software settings at Eposmatic (2025–Present)." },
+      { name: "IT Support", cat: "Core Skills", badge: "TROUBLESHOOT", context: "Diagnosing and resolving technical and software issues swiftly for business users." },
+      { name: "Data Entry", cat: "Core Skills", badge: "OPERATIONS", context: "High-accuracy data entry and structured maintenance of business records at Eposmatic." },
+      { name: "Customer Support", cat: "Core Skills", badge: "REMOTE", context: "Clear remote customer support and issue resolution with end users." },
+      { name: "Problem Solving", cat: "Core Skills", badge: "ANALYTICAL", context: "Debugging backend code, resolving POS incidents, and simplifying complex technical issues." },
+      { name: "Teamwork", cat: "Core Skills", badge: "COLLAB", context: "Working smoothly with developers and technical support teams on shared goals." },
+      { name: "Team Coordination", cat: "Core Skills", badge: "EXECUTION", context: "Coordinating remotely with Eposmatic technical teams to escalate and close customer issues." }
+    ];
+
+    const CAT_META = {
+      "Languages": { code: "01", title: "Programming & Web Languages", desc: "Core languages powering frontend interfaces and backend modules." },
+      "Frameworks": { code: "02", title: "Frameworks & UI Systems", desc: "Structured application architecture and utility-first styling." },
+      "Database": { code: "03", title: "Database Management", desc: "Relational modeling, queries, and persistent CRUD storage." },
+      "Tools": { code: "04", title: "Development & Productivity Tools", desc: "IDEs, version control, local server stacks, and office operations." },
+      "Core Skills": { code: "05", title: "POS, IT Support & Professional Core", desc: "Live operational strengths exercised daily at Eposmatic." }
+    };
+
+    let activeSkillFilter = "all";
+    let activeSkillSearch = "";
+    let selectedSkillName = "Spring Boot";
+
+    function updateInspector(skill) {
+      if (!skill) return;
+      selectedSkillName = skill.name;
+      document.getElementById("insp-cat").textContent = `SELECTED // ${skill.cat.toUpperCase()} • ${skill.badge}`;
+      document.getElementById("insp-title").textContent = skill.name;
+      document.getElementById("insp-detail").textContent = skill.context;
+    }
+
+    function renderSkills() {
+      const box = document.getElementById("skills-container");
+      const q = activeSkillSearch.trim().toLowerCase();
+
+      const filtered = SKILLS.filter(s => {
+        const matchCat = activeSkillFilter === "all" || s.cat === activeSkillFilter;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.context.toLowerCase().includes(q) || s.badge.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="console-card rounded-xl p-8 text-center font-mono text-xs text-[#7c8b85]">No matching skills for "${esc(q)}". Try PHP, Spring Boot, MySQL, POS, or Git.</div>`;
+        return;
+      }
+
+      const techCats = ["Languages", "Frameworks", "Database", "Tools"];
+      const coreCats = ["Core Skills"];
+
+      const renderGroupCard = (cat) => {
+        const items = filtered.filter(s => s.cat === cat);
+        if (!items.length) return "";
+        const meta = CAT_META[cat];
+        return `
+          <div class="console-card rounded-xl p-5">
+            <div class="flex items-start justify-between gap-2 pb-3 mb-3.5 border-b border-white/10">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] text-emerald-400">[${meta.code}]</span>
+                  <h3 class="text-sm font-semibold text-white">${meta.title}</h3>
+                </div>
+                <p class="text-[11px] text-[#7c8b85] mt-0.5">${meta.desc}</p>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#9aa8a2] shrink-0">${items.length}</span>
+            </div>
+            <div class="${cat === "Core Skills" ? "grid sm:grid-cols-2 lg:grid-cols-1 gap-2" : "flex flex-wrap gap-2"}">
+              ${items.map(s => {
+                const isSel = s.name === selectedSkillName;
+                if (cat === "Core Skills") {
+                  return `
+                    <button type="button" data-skill="${esc(s.name)}" class="skill-chip w-full text-left px-3 py-2.5 rounded-lg border transition flex items-center justify-between gap-3 ${isSel ? "border-emerald-400/60 bg-emerald-400/12 text-white" : "border-white/10 bg-white/[0.025] text-[#d6dfd9] hover:border-emerald-400/40 hover:bg-white/[0.05]"}">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isSel ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-[#607069]"}"></span>
+                        <span class="text-xs font-medium truncate">${esc(s.name)}</span>
+                      </span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-[#9aa8a2] shrink-0">${esc(s.badge)}</span>
+                    </button>
+                  `;
+                }
+                return `
+                  <button type="button" data-skill="${esc(s.name)}" class="skill-chip px-3 py-2 rounded-lg border transition flex items-center gap-2 ${isSel ? "border-emerald-400/60 bg-emerald-400/12 text-white shadow-[0_0_16px_rgba(52,211,153,0.14)]" : "border-white/12 bg-white/[0.03] text-[#d6dfd9] hover:border-emerald-400/45 hover:bg-white/[0.06] hover:text-white"}">
+                    <span class="w-1.5 h-1.5 rounded-full ${isSel ? "bg-emerald-400" : "bg-[#6b7b74]"}"></span>
+                    <span class="text-xs font-medium">${esc(s.name)}</span>
+                    <span class="font-mono text-[9px] text-[#7c8b85] border-l border-white/10 pl-2">${esc(s.badge)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      };
+
+      const techHtml = techCats.map(renderGroupCard).filter(Boolean).join("");
+      const coreHtml = coreCats.map(renderGroupCard).filter(Boolean).join("");
+
+      if (activeSkillFilter === "all" && techHtml && coreHtml) {
+        box.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 space-y-4">${techHtml}</div>
+            <div class="lg:col-span-5 space-y-4">${coreHtml}</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `<div class="space-y-4">${techHtml}${coreHtml}</div>`;
+      }
+
+      box.querySelectorAll(".skill-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const found = SKILLS.find(s => s.name === chip.dataset.skill);
+          if (found) {
+            updateInspector(found);
+            renderSkills();
+          }
+        });
+      });
+    }
+
+    updateInspector(SKILLS.find(s => s.name === selectedSkillName));
+    renderSkills();
+
+    document.querySelectorAll(".skill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".skill-btn").forEach(b => b.classList.remove("pill-active"));
+        btn.classList.add("pill-active");
+        activeSkillFilter = btn.dataset.filter;
+        renderSkills();
+      });
+    });
+
+    document.getElementById("skill-search").addEventListener("input", (e) => {
+      activeSkillSearch = e.target.value;
+      renderSkills();
+    });
+
+    document.getElementById("insp-ask-ai").addEventListener("click", () => {
+      aiDock.classList.remove("hidden");
+      aiDock.classList.add("flex");
+      runQuery(`Does Abdul know ${selectedSkillName}?`);
+    });
+
+    // =========================================================================
+    // 4. EDITABLE FIGMA DESIGN SLOTS
+    // =========================================================================
+    const DEFAULT_FIGMA = [
+      { id: "slot-1", label: "FIGMA DESIGN 01", title: "Aitemaad", tag: "Live Showcase", desc: "Responsive web design for Aitemaad, designed in Figma and deployed live on Netlify. Focuses on a clean layout, clear typography and reusable UI components across desktop and mobile.", url: "https://aitemaad.netlify.app/" },
+      { id: "slot-2", label: "FIGMA DESIGN 02", title: "ClipWave YT", tag: "Live Showcase", desc: "Dark-themed web design concept for ClipWave YT, a YouTube clipping and content tool. Designed in Figma and deployed live on Netlify, with a focus on a simple, clear user flow.", url: "https://clipwaveyt.netlify.app/" },
+      { id: "slot-3", label: "FIGMA DESIGN 03", title: "", tag: "Optional Slot", desc: "Optional third Figma showcase slot.", url: "" }
+    ];
+
+    let figmaData = DEFAULT_FIGMA.map(x => ({ ...x }));
+    let showSlot3 = false;
+
+    try {
+      const saved = localStorage.getItem("abdul_muaid_figma_slots_v2");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.slots)) {
+          figmaData = parsed.slots.map(sl => {
+            const def = DEFAULT_FIGMA.find(d => d.id === sl.id);
+            return (def && sl.desc === "Live deployed web design showcase on Netlify. Click to explore or update description anytime.") ? { ...sl, desc: def.desc } : sl;
+          });
+        }
+        if (typeof parsed.showSlot3 === "boolean") showSlot3 = parsed.showSlot3;
+      }
+    } catch (e) {}
+
+    function saveFigma() {
+      try { localStorage.setItem("abdul_muaid_figma_slots_v2", JSON.stringify({ slots: figmaData, showSlot3 })); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderFigma() {
+      const grid = document.getElementById("figma-grid");
+      const tBtn = document.getElementById("toggle-slot-3-btn");
+      grid.className = showSlot3 ? "grid md:grid-cols-2 lg:grid-cols-3 gap-5" : "grid md:grid-cols-2 gap-5";
+      tBtn.textContent = showSlot3 ? "− Hide 3rd Figma Slot" : "+ Add 3rd Figma Slot";
+
+      // Update hero quick-card descriptions
+      const h1 = document.getElementById("hero-figma-1-desc");
+      const h2 = document.getElementById("hero-figma-2-desc");
+      if (h1) h1.textContent = figmaData[0].desc;
+      if (h2) h2.textContent = figmaData[1].desc;
+
+      const list = showSlot3 ? figmaData : figmaData.slice(0, 2);
+      grid.innerHTML = list.map(slot => {
+        const filled = Boolean(slot.title);
+        return `
+          <article class="console-card rounded-xl overflow-hidden flex flex-col min-h-[250px]">
+            <div class="blueprint-grid p-5 flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">${esc(slot.label)}</span>
+                <span class="font-mono text-[10px] text-[#7c8b85]">${esc(slot.tag)}</span>
+              </div>
+              <div class="my-5">
+                ${filled
+                  ? `<h3 class="text-lg font-bold text-white">${esc(slot.title)}</h3><p class="text-xs text-[#b5c3bd] mt-1.5 leading-relaxed">${esc(slot.desc)}</p>`
+                  : `<div class="border border-dashed border-white/20 rounded-lg p-5 text-center bg-[#040706]/60"><p class="font-mono text-[11px] text-[#d6dfd9]">DROP-ZONE READY // ADD LATER</p><p class="text-xs text-[#7c8b85] mt-1">${esc(slot.desc)}</p></div>`
+                }
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
+                  ${slot.url ? `<a href="${esc(slot.url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-emerald-300 hover:underline">Open Live Site ↗</a>` : `<span class="font-mono text-[10px] text-[#5e6c66]">Awaiting link</span>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".edit-figma-btn").forEach(b => b.addEventListener("click", () => openFigmaModal(b.dataset.editSlot)));
+    }
+
+    document.getElementById("toggle-slot-3-btn").addEventListener("click", () => {
+      showSlot3 = !showSlot3; saveFigma(); renderFigma();
+    });
+
+    const figmaModal = document.getElementById("figma-modal");
+    function openFigmaModal(id) {
+      const slot = figmaData.find(s => s.id === id);
+      if (!slot) return;
+      document.getElementById("figma-slot-id").value = slot.id;
+      document.getElementById("figma-modal-title").textContent = `CONFIGURE ${slot.label}`;
+      document.getElementById("figma-title-input").value = slot.title || "";
+      document.getElementById("figma-tag-input").value = slot.tag || "";
+      document.getElementById("figma-desc-input").value = slot.desc || "";
+      document.getElementById("figma-url-input").value = slot.url || "";
+      figmaModal.classList.remove("hidden");
+    }
+    function closeFigmaModal() { figmaModal.classList.add("hidden"); }
+
+    document.getElementById("figma-modal-close").addEventListener("click", closeFigmaModal);
+    document.getElementById("figma-cancel-btn").addEventListener("click", closeFigmaModal);
+    figmaModal.addEventListener("click", (e) => { if (e.target === figmaModal) closeFigmaModal(); });
+
+    document.getElementById("figma-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("figma-slot-id").value;
+      const idx = figmaData.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      figmaData[idx] = {
+        ...figmaData[idx],
+        title: document.getElementById("figma-title-input").value.trim(),
+        tag: document.getElementById("figma-tag-input").value.trim() || "UI/UX",
+        desc: document.getElementById("figma-desc-input").value.trim(),
+        url: document.getElementById("figma-url-input").value.trim()
+      };
+      saveFigma(); renderFigma(); closeFigmaModal(); showToast("FIGMA SLOT UPDATED");
+    });
+
+    document.getElementById("figma-reset-btn").addEventListener("click", () => {
+      const id = document.getElementById("figma-slot-id").value;
+      const def = DEFAULT_FIGMA.find(s => s.id === id);
+      const idx = figmaData.findIndex(s => s.id === id);
+      if (def && idx !== -1) {
+        figmaData[idx] = { ...def };
+        saveFigma(); renderFigma(); closeFigmaModal(); showToast("FIGMA SLOT RESET");
+      }
+    });
+
+    renderFigma();
+
+    // =========================================================================
+    // 5. SMART MULTI-INTENT AI ASSISTANT // CV & WEBSITE SEARCH ENGINE
+    // =========================================================================
+    const aiDock = document.getElementById("ai-dock");
+    const aiMessages = document.getElementById("ai-messages");
+    const aiInput = document.getElementById("ai-input");
+
+    const VERIFIED_SKILLS = [
+      { name: "PHP", group: "Languages", aliases: ["php", "core php"] },
+      { name: "JavaScript", group: "Languages", aliases: ["javascript", "js"] },
+      { name: "HTML5", group: "Languages", aliases: ["html", "html5"] },
+      { name: "CSS3", group: "Languages", aliases: ["css", "css3"] },
+      { name: "Java", group: "Languages", aliases: ["java"] },
+      { name: "Spring Boot", group: "Frameworks", aliases: ["spring boot", "spring", "springboot"] },
+      { name: "Tailwind CSS", group: "Frameworks", aliases: ["tailwind", "tailwindcss", "tailwind css"] },
+      { name: "MySQL", group: "Database", aliases: ["mysql", "sql", "database", "db"] },
+      { name: "Visual Studio Code", group: "Tools", aliases: ["vs code", "vscode", "visual studio code"] },
+      { name: "IntelliJ IDEA", group: "Tools", aliases: ["intellij", "intellij idea"] },
+      { name: "Git", group: "Tools", aliases: ["git", "version control", "github"] },
+      { name: "XAMPP", group: "Tools", aliases: ["xampp"] },
+      { name: "phpMyAdmin", group: "Tools", aliases: ["phpmyadmin"] },
+      { name: "Microsoft Office", group: "Tools", aliases: ["microsoft office", "ms office", "office", "excel", "word"] },
+      { name: "POS Support", group: "Core Skills", aliases: ["pos", "pos support", "point of sale", "printer"] },
+      { name: "IT Support", group: "Core Skills", aliases: ["it support", "troubleshooting", "technical support", "helpdesk"] },
+      { name: "Data Entry", group: "Core Skills", aliases: ["data entry", "records"] },
+      { name: "Customer Support", group: "Core Skills", aliases: ["customer support", "client support", "remote support"] },
+      { name: "Problem Solving", group: "Core Skills", aliases: ["problem solving", "debugging"] },
+      { name: "Teamwork", group: "Core Skills", aliases: ["teamwork", "team work", "team player"] },
+      { name: "Team Coordination", group: "Core Skills", aliases: ["team coordination", "coordination"] }
+    ];
+
+    const UNLISTED_TECH = ["react", "node", "nodejs", "node.js", "express", "mongodb", "mongo", "python", "django", "flask", "angular", "vue", "typescript", "nextjs", "next.js", "postgres", "postgresql", "docker", "aws", "kubernetes", "flutter", "swift", "kotlin", "c++", "c#", "laravel", "wordpress"];
+
+    const TOPICS = [
+      {
+        id: "greeting",
+        keys: ["hi", "hello", "hey", "salam", "assalam", "good morning", "good evening", "yo"],
+        exactOnly: true,
+        answer: () => "Hello! I'm Abdul Muaid's CV & portfolio assistant. Ask me anything about his work at Eposmatic, his Software Developer Internship, E-Commerce Final Year Project, tech stack, education, Figma slots, or how to contact him.",
+        actions: [{ label: "Download CV", fn: "cv" }, { label: "WhatsApp", href: "https://wa.me/923335510609", ext: true }]
+      },
+      {
+        id: "summary",
+        keys: ["who is", "about abdul", "summary", "profile", "overview", "introduce", "bio", "yourself", "background", "hire", "why should", "strength", "cv summary", "tell me about him", "tell me about abdul"],
+        answer: () => "Abdul Muaid is a Computer Science graduate (CUST, 2020–2024) based in Islamabad, Pakistan. He combines full-stack web development (PHP, Java, Spring Boot, MySQL, JavaScript, Tailwind CSS) with live IT & POS software support at Eposmatic (2025–Present). He is focused on building reliable software, solving technical issues, and delivering strong customer support.",
+        actions: [{ label: "Download CV (PDF)", fn: "cv" }, { label: "Overview", href: "#hero" }]
+      },
+      {
+        id: "eposmatic",
+        keys: ["eposmatic", "current job", "current role", "present", "2025", "specialist", "pos software", "printer", "config", "configure", "data entry", "remote support", "it support"],
+        answer: () => "Data Entry & IT Support Specialist — Eposmatic (POS Software Company), 2025 – Present:\n• Provides technical support and troubleshoots POS software issues.\n• Configures POS systems, users, products, printers, and system settings.\n• Performs accurate data entry and maintains business records.\n• Supports customers remotely and coordinates with technical teams.",
+        actions: [{ label: "View Experience", href: "#experience" }]
+      },
+      {
+        id: "internship",
+        keys: ["intern", "internship", "apr 2024", "aug 2024", "2024", "crud", "admin dashboard", "backend module", "previous job", "past experience"],
+        answer: () => "Software Developer Intern (Apr 2024 – Aug 2024):\n• Developed backend modules using Core PHP and MySQL.\n• Built CRUD functionality and responsive admin dashboards.\n• Assisted in testing, debugging, and deployment.",
+        actions: [{ label: "View Experience", href: "#experience" }]
+      },
+      {
+        id: "experience_all",
+        keys: ["experience", "work history", "career", "jobs", "roles", "worked"],
+        answer: () => "Abdul has 2 key roles on his CV:\n1. Data Entry & IT Support Specialist at Eposmatic (2025 – Present) — POS troubleshooting, system/printer configuration, data entry, and remote customer support.\n2. Software Developer Intern (Apr 2024 – Aug 2024) — Core PHP & MySQL backend modules, CRUD, responsive admin dashboards, testing, and deployment.",
+        actions: [{ label: "Go to Experience", href: "#experience" }]
+      },
+      {
+        id: "project",
+        keys: ["project", "ecommerce", "e-commerce", "fyp", "final year", "role-based", "authentication", "built", "portfolio project"],
+        answer: () => "Final Year Project — E-Commerce Management System:\nFull-stack system with secure authentication, role-based access, responsive UI, CRUD operations, MySQL database integration, Core PHP & Spring Boot backend, and an admin dashboard. Abdul contributed to database design, testing, debugging, and deployment.\nStack: PHP, Java, Spring Boot, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS.",
+        actions: [{ label: "View Project", href: "#projects" }]
+      },
+      {
+        id: "skills",
+        keys: ["skill", "tech stack", "stack", "technology", "technologies", "language", "framework", "tool", "know how", "capable"],
+        answer: () => "Verified CV Stack:\n• Languages: PHP, JavaScript, HTML5, CSS3, Java\n• Frameworks: Spring Boot, Tailwind CSS\n• Database: MySQL\n• Tools: VS Code, IntelliJ IDEA, Git, XAMPP, phpMyAdmin, Microsoft Office\n• Core Skills: POS Support, IT Support, Data Entry, Customer Support, Problem Solving, Teamwork, Team Coordination",
+        actions: [{ label: "Filter Tech Stack", href: "#skills" }]
+      },
+      {
+        id: "education",
+        keys: ["education", "study", "studied", "degree", "university", "college", "cust", "capital university", "punjab group", "imcb", "f-8", "adp", "acs", "ics", "2020", "2018", "2016", "qualification"],
+        answer: () => "Education Timeline:\n• Capital University of Science & Technology (CUST) — ADP in Computer Science (2020 – 2024)\n• Punjab Group of Colleges — ACS (2018 – 2020)\n• Islamabad Model College for Boys F-8/4 — ICS (2016 – 2018)",
+        actions: [{ label: "View Education", href: "#education" }]
+      },
+      {
+        id: "figma",
+        keys: ["figma", "design", "ui", "ux", "prototype", "wireframe", "slot", "mockup"],
+        answer: () => {
+          const filled = figmaData.slice(0, showSlot3 ? 3 : 2).filter(s => s.title);
+          if (filled.length === 0) {
+            return `There are currently ${showSlot3 ? 3 : 2} reserved Figma design slots ready on this portfolio. Click any Figma slot card to paste a Figma URL, title, category tag, and description.`;
+          }
+          return "Current Figma designs added:\n" + filled.map(s => `• ${s.label}: ${s.title}${s.url ? " (" + s.url + ")" : ""}`).join("\n");
+        },
+        actions: [{ label: "Open Figma Slots", href: "#figma" }]
+      },
+      {
+        id: "contact",
+        keys: ["contact", "whatsapp", "phone", "number", "call", "email", "mail", "linkedin", "reach", "message", "location", "where", "city", "islamabad", "pakistan", "address", "available"],
+        answer: () => "Contact Abdul Muaid (Islamabad, Pakistan):\n• WhatsApp / Phone: +92 333 5510609\n• Email: abdulmuaid786@gmail.com\n• LinkedIn: linkedin.com/in/abdul-muaid-819646392",
+        actions: [
+          { label: "WhatsApp", href: "https://wa.me/923335510609", ext: true },
+          { label: "Email", href: "mailto:abdulmuaid786@gmail.com", ext: true },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/abdul-muaid-819646392", ext: true }
+        ]
+      },
+      {
+        id: "cv",
+        keys: ["cv", "resume", "download", "pdf", "file"],
+        answer: () => "You can download Abdul Muaid's exact original PDF CV (145 KB) directly using the button below or the top-right Download CV button.",
+        actions: [{ label: "Download CV (PDF)", fn: "cv" }]
+      }
+    ];
+
+    function addMsg(role, text, actions = []) {
+      const wrap = document.createElement("div");
+      wrap.className = role === "user"
+        ? "ml-6 px-3 py-2 rounded-lg bg-white/8 border border-white/12 text-white font-mono text-[11px]"
+        : "px-3 py-2.5 rounded-lg bg-emerald-500/[0.06] border border-emerald-400/20 text-[#d1ddd7]";
+
+      const p = document.createElement("div");
+      p.className = "whitespace-pre-line";
+      p.textContent = text;
+      wrap.appendChild(p);
+
+      if (actions && actions.length) {
+        const row = document.createElement("div");
+        row.className = "mt-2 flex flex-wrap gap-1.5";
+        actions.forEach(meta => {
+          const el = document.createElement(meta.href ? "a" : "button");
+          el.className = "inline-flex items-center gap-1 font-mono text-[10px] px-2 py-1 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition";
+          el.textContent = `[ ${meta.label} ]`;
+          if (meta.href) {
+            el.href = meta.href;
+            if (meta.ext) { el.target = "_blank"; el.rel = "noopener noreferrer"; }
+          } else if (meta.fn === "cv") {
+            el.type = "button";
+            el.addEventListener("click", downloadCV);
+          }
+          row.appendChild(el);
+        });
+        wrap.appendChild(row);
+      }
+
+      aiMessages.appendChild(wrap);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+      return wrap;
+    }
+
+    function generateSmartAnswer(raw) {
+      const q = raw.toLowerCase().trim();
+      const words = q.split(/[^a-z0-9+.#-]+/).filter(Boolean);
+
+      // 1. Check direct skill-verification questions (e.g., "does he know react?", "does he know php?")
+      const asksIfKnows = /(know|experience with|use|using|familiar|proficient|good at|does he have|can he)/.test(q);
+      if (asksIfKnows) {
+        const matchedListed = VERIFIED_SKILLS.filter(s => s.aliases.some(a => q.includes(a)));
+        const matchedUnlisted = UNLISTED_TECH.filter(u => words.includes(u) || (u.includes(".") && q.includes(u)));
+        if (matchedListed.length > 0 && matchedUnlisted.length === 0) {
+          return {
+            text: `Yes — Abdul Muaid's CV explicitly lists:\n${matchedListed.map(s => `• ${s.name} (${s.group})`).join("\n")}\n\nHe applied these across his E-Commerce Management System (FYP), Software Developer Internship, and Eposmatic IT/POS support role.`,
+            actions: [{ label: "View Tech Stack", href: "#skills" }]
+          };
+        }
+        if (matchedUnlisted.length > 0) {
+          const niceList = [...new Set(matchedUnlisted)].join(", ");
+          const extra = matchedListed.length ? ` However, his CV does list: ${matchedListed.map(s => s.name).join(", ")}.` : "";
+          return {
+            text: `${niceList} is not explicitly listed on Abdul Muaid's current CV.${extra}\n\nHis verified technical stack is: PHP, Java, Spring Boot, JavaScript, HTML5, CSS3, Tailwind CSS, and MySQL.`,
+            actions: [{ label: "Filter Tech Stack", href: "#skills" }, { label: "Ask on WhatsApp", href: "https://wa.me/923335510609", ext: true }]
+          };
+        }
+      }
+
+      // 2. Score all structured topics (supports multi-topic answers!)
+      const scored = [];
+      for (const topic of TOPICS) {
+        let score = 0;
+        for (const k of topic.keys) {
+          if (topic.exactOnly) {
+            if (words.includes(k) && words.length <= 4) score += 10;
+          } else if (k.includes(" ")) {
+            if (q.includes(k)) score += 6;
+          } else if (words.includes(k)) {
+            score += 4;
+          } else if (q.includes(k) && k.length >= 4) {
+            score += 2;
+          }
+        }
+        if (score > 0) scored.push({ topic, score });
+      }
+      scored.sort((a, b) => b.score - a.score);
+
+      if (scored.length === 0) {
+        // Check if query matches any unlisted tech directly
+        const uHit = UNLISTED_TECH.filter(u => words.includes(u) || (u.includes(".") && q.includes(u)));
+        if (uHit.length > 0) {
+          return {
+            text: `${[...new Set(uHit)].join(", ")} isn't listed on Abdul's CV. His verified stack includes PHP, Java, Spring Boot, JavaScript, HTML5, CSS3, Tailwind CSS, and MySQL.`,
+            actions: [{ label: "Filter Tech Stack", href: "#skills" }]
+          };
+        }
+        // Check if query mentions a specific verified skill standalone (e.g., "mysql" or "xampp")
+        const sHit = VERIFIED_SKILLS.filter(s => s.aliases.some(a => words.includes(a) || (a.length >= 4 && q.includes(a))));
+        if (sHit.length > 0) {
+          return {
+            text: `Matched in Abdul's CV:\n${sHit.map(s => `• ${s.name} — ${s.group}`).join("\n")}`,
+            actions: [{ label: "View Tech Stack", href: "#skills" }]
+          };
+        }
+        return {
+          text: "I searched Abdul Muaid's entire CV and portfolio, but didn't find an exact match for that phrase. Try asking about:\n• His current role at Eposmatic\n• Software Developer Internship\n• E-Commerce Final Year Project\n• Specific skills (PHP, Java, Spring Boot, MySQL, React, etc.)\n• Education history, Figma slots, or WhatsApp contact",
+          actions: [{ label: "Download CV (PDF)", fn: "cv" }, { label: "WhatsApp", href: "https://wa.me/923335510609", ext: true }]
+        };
+      }
+
+      // Avoid showing both specific role + experience_all redundantly
+      const picks = [];
+      for (const s of scored) {
+        if (s.topic.id === "experience_all" && picks.some(p => p.id === "eposmatic" || p.id === "internship")) continue;
+        if ((s.topic.id === "eposmatic" || s.topic.id === "internship") && picks.some(p => p.id === "experience_all")) continue;
+        if (picks.length === 0 || (s.score >= 4 && picks.length < 2)) picks.push(s.topic);
+      }
+
+      const combinedText = picks.map(p => p.answer()).join("\n\n");
+      const seenLabels = new Set();
+      const combinedActions = [];
+      for (const p of picks) {
+        for (const a of (p.actions || [])) {
+          if (!seenLabels.has(a.label) && combinedActions.length < 3) {
+            seenLabels.add(a.label);
+            combinedActions.push(a);
+          }
+        }
+      }
+
+      return { text: combinedText, actions: combinedActions };
+    }
+
+    function runQuery(q) {
+      const clean = q.trim();
+      if (!clean) return;
+      addMsg("user", "> " + clean);
+      const typing = addMsg("ai", "Searching CV index...");
+      setTimeout(() => {
+        typing.remove();
+        const res = generateSmartAnswer(clean);
+        addMsg("ai", res.text, res.actions);
+      }, 240);
+    }
+
+    document.getElementById("ai-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = aiInput.value.trim();
+      if (!v) return;
+      aiInput.value = "";
+      runQuery(v);
+    });
+    document.querySelectorAll(".ai-chip").forEach(ch => ch.addEventListener("click", () => {
+      aiDock.classList.remove("hidden");
+      aiDock.classList.add("flex");
+      runQuery(ch.dataset.q);
+    }));
+
+    document.getElementById("ai-toggle-top").addEventListener("click", () => {
+      aiDock.classList.toggle("hidden");
+      aiDock.classList.toggle("flex");
+      setTimeout(() => aiInput.focus(), 50);
+    });
+    document.getElementById("ai-close-btn").addEventListener("click", () => {
+      aiDock.classList.add("hidden");
+      aiDock.classList.remove("flex");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        aiDock.classList.remove("hidden");
+        aiDock.classList.add("flex");
+        setTimeout(() => aiInput.focus(), 40);
+      } else if (e.key === "Escape") {
+        closeFigmaModal();
+      }
+    });
+
+    addMsg("ai", "CV index online. Ask natural questions about Abdul Muaid — e.g. \"What does he do at Eposmatic?\", \"Does he know Spring Boot or React?\", \"Tell me about his education and contact\".");
+
+  </script>
+</body>
+</html>
