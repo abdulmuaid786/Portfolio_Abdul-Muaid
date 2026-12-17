@@ -391,7 +391,7 @@
           </a>
 
           <!-- Card 3: Quick Preview of Figma 01 -->
-          <button type="button" data-jump-figma="slot-1" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <h2 class="text-sm font-semibold text-white">FIGMA 01 • Aitemaad</h2>
@@ -402,10 +402,10 @@
             <div class="flex flex-wrap gap-1 mt-3">
               <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
                 </div>
-          </button>
+          </a>
 
           <!-- Card 4: Quick Preview of Figma 02 -->
-          <button type="button" data-jump-figma="slot-2" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <h2 class="text-sm font-semibold text-white">FIGMA 02 • ClipWave YT</h2>
@@ -415,9 +415,8 @@
             </div>
             <div class="flex flex-wrap gap-1 mt-3">
               <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
-             
-            </div>
-          </button>
+              </div>
+          </a>
         </div>
 
         <!-- Bottom-left WhatsApp Bar (matching mockup #4) -->
@@ -585,7 +584,7 @@
         <div>
           <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[04 // FIGMA SLOTS]</span>
           <h2 class="text-3xl font-bold text-white mt-1.5">Figma Design Showcase</h2>
-          <p class="text-sm text-[#8e9e97] mt-1">Click any slot below to add your Figma URL, title, category tag, and description anytime.</p>
+          <p class="text-sm text-[#8e9e97] mt-1">Live web designs created in Figma and deployed on Netlify.</p>
         </div>
         <button id="toggle-slot-3-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-lg font-mono text-[11px] border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition">
           + Add 3rd Figma Slot
@@ -1356,10 +1355,6 @@
 
       grid.querySelectorAll(".edit-figma-btn").forEach(b => b.addEventListener("click", () => openFigmaModal(b.dataset.editSlot)));
     }
-
-    document.querySelectorAll(".quick-figma-card").forEach(btn => {
-      btn.addEventListener("click", () => openFigmaModal(btn.dataset.jumpFigma));
-    });
 
     document.getElementById("toggle-slot-3-btn").addEventListener("click", () => {
       showSlot3 = !showSlot3; saveFigma(); renderFigma();
