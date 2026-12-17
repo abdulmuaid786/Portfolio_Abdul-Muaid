@@ -50,15 +50,36 @@
       min-height: 100vh;
     }
 
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 48px 48px, 48px 48px; }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-120%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
     .micro-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(rgba(190, 204, 198, 0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(190, 204, 198, 0.032) 1px, transparent 1px);
+        linear-gradient(rgba(190, 204, 198, 0.036) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190, 204, 198, 0.036) 1px, transparent 1px);
       background-size: 48px 48px;
+      animation: gridDrift 26s linear infinite;
+    }
+    .micro-grid::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 180px;
+      background: linear-gradient(180deg, transparent 0%, rgba(52, 211, 153, 0.045) 50%, transparent 100%);
+      animation: scanSweep 11s ease-in-out infinite;
     }
 
     #neural-canvas {
@@ -728,6 +749,8 @@
     let nodes = [];
     let fibers = [];
     let sparks = [];
+    let pulses = [];
+    let ambient = [];
 
     let pointer = { x: -9999, y: -9999, px: -9999, py: -9999, vx: 0, vy: 0, active: false };
     let cutEnabled = true;
@@ -752,13 +775,35 @@
           ];
 
       hubCenters.forEach(c => {
-        nodes.push({ x: c.x, y: c.y, hx: c.x, hy: c.y, vx: 0, vy: 0, r: 2.8, hub: true, glow: 0.3 });
+        nodes.push({
+          x: c.x, y: c.y, hx: c.x, hy: c.y, vx: 0, vy: 0, r: 2.9, hub: true, glow: 0.35,
+          phaseX: Math.random() * Math.PI * 2, phaseY: Math.random() * Math.PI * 2,
+          amp: 14 + Math.random() * 12, freq: 0.00045 + Math.random() * 0.00025
+        });
       });
 
       for (let i = hubCenters.length; i < count; i++) {
         const x = (0.04 + Math.random() * 0.92) * W;
         const y = (0.06 + Math.random() * 0.88) * H;
-        nodes.push({ x, y, hx: x, hy: y, vx: 0, vy: 0, r: Math.random() * 1.4 + 0.9, hub: false, glow: 0 });
+        nodes.push({
+          x, y, hx: x, hy: y, vx: 0, vy: 0, r: Math.random() * 1.4 + 0.9, hub: false, glow: 0,
+          phaseX: Math.random() * Math.PI * 2, phaseY: Math.random() * Math.PI * 2,
+          amp: 10 + Math.random() * 18, freq: 0.00038 + Math.random() * 0.00038
+        });
+      }
+
+      // Ambient drifting depth particles
+      ambient = [];
+      const ambCount = isMobile ? 28 : 56;
+      for (let i = 0; i < ambCount; i++) {
+        ambient.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 + 0.4,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.18 - Math.random() * 0.32,
+          a: Math.random() * 0.28 + 0.08
+        });
       }
 
       const maxDist = isMobile ? 165 : 230;
@@ -793,6 +838,19 @@
             alpha: 1
           });
         }
+      }
+
+      // Seed continuously traveling neural signal pulses along random fibers
+      pulses = [];
+      const pulseCount = Math.min(isMobile ? 12 : 24, fibers.length);
+      for (let i = 0; i < pulseCount; i++) {
+        pulses.push({
+          fi: Math.floor(Math.random() * fibers.length),
+          t: Math.random(),
+          speed: 0.0045 + Math.random() * 0.0065,
+          dir: Math.random() < 0.5 ? 1 : -1,
+          emerald: Math.random() < 0.58
+        });
       }
     }
 
@@ -879,10 +937,25 @@
     function tick(now) {
       ctx.clearRect(0, 0, W, H);
 
+      // Slow ambient depth particles drifting upward
+      for (const p of ambient) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; }
+        if (p.x < -8) p.x = W + 8;
+        if (p.x > W + 8) p.x = -8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 212, 202, ${p.a})`;
+        ctx.fill();
+      }
+
       let severedCount = 0;
 
-      // Update nodes (elastic hover + smooth recoil back to anchor)
+      // Update nodes (continuous living orbital drift + elastic hover + recoil)
       for (const n of nodes) {
+        const targetX = n.hx + Math.sin(now * n.freq + n.phaseX) * n.amp;
+        const targetY = n.hy + Math.cos(now * n.freq * 0.85 + n.phaseY) * n.amp;
         if (pointer.active) {
           const dx = n.x - pointer.x, dy = n.y - pointer.y;
           const d = Math.hypot(dx, dy);
@@ -893,8 +966,8 @@
             n.glow = Math.max(n.glow, t * 0.9);
           }
         }
-        n.vx += (n.hx - n.x) * 0.025;
-        n.vy += (n.hy - n.y) * 0.025;
+        n.vx += (targetX - n.x) * 0.026;
+        n.vy += (targetY - n.y) * 0.026;
         n.vx *= 0.88;
         n.vy *= 0.88;
         n.x += n.vx;
@@ -1000,6 +1073,43 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.glow > 0.45 ? "#6ee7b7" : (n.hub ? "#e2eae6" : "#97a8a1");
+        ctx.fill();
+      }
+
+      // Draw continuously traveling Neuralink electrical impulses along intact fibers
+      for (const p of pulses) {
+        if (fibers.length === 0) break;
+        const f = fibers[p.fi];
+        if (!f || f.severed) {
+          p.fi = Math.floor(Math.random() * fibers.length);
+          p.t = p.dir > 0 ? 0 : 1;
+          continue;
+        }
+        p.t += p.speed * p.dir;
+        if (p.t > 1 || p.t < 0) {
+          p.fi = Math.floor(Math.random() * fibers.length);
+          p.dir = Math.random() < 0.5 ? 1 : -1;
+          p.t = p.dir > 0 ? 0 : 1;
+          continue;
+        }
+        const n1 = nodes[f.a], n2 = nodes[f.b];
+        const dx = n2.x - n1.x, dy = n2.y - n1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const cxMid = (n1.x + n2.x) * 0.5 + nx * f.curve * 0.35;
+        const cyMid = (n1.y + n2.y) * 0.5 + ny * f.curve * 0.35;
+        const u = 1 - p.t;
+        const px = u * u * n1.x + 2 * u * p.t * cxMid + p.t * p.t * n2.x;
+        const py = u * u * n1.y + 2 * u * p.t * cyMid + p.t * p.t * n2.y;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.emerald ? "rgba(52, 211, 153, 0.24)" : "rgba(226, 238, 232, 0.20)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = p.emerald ? "rgba(110, 231, 183, 0.95)" : "rgba(244, 248, 246, 0.92)";
         ctx.fill();
       }
 
