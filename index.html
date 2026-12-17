@@ -578,17 +578,14 @@
       </div>
     </section>
 
-    <!-- EDITABLE FIGMA DESIGN SHOWCASE -->
+    <!-- FIGMA DESIGN SHOWCASE -->
     <section id="figma" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[04 // FIGMA SLOTS]</span>
+          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[04 // FIGMA DESIGNS]</span>
           <h2 class="text-3xl font-bold text-white mt-1.5">Figma Design Showcase</h2>
           <p class="text-sm text-[#8e9e97] mt-1">Live web designs created in Figma and deployed on Netlify.</p>
         </div>
-        <button id="toggle-slot-3-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-lg font-mono text-[11px] border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition">
-          + Add 3rd Figma Slot
-        </button>
       </div>
 
       <div id="figma-grid" class="grid md:grid-cols-2 gap-5"></div>
@@ -636,44 +633,6 @@
       <p class="text-center font-mono text-[10px] text-[#5c6a64] mt-5">© 2026 Abdul Muaid — Bio-Grid Console Portfolio</p>
     </footer>
   </main>
-
-  <!-- Modal for Editing Figma Slots -->
-  <div id="figma-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl border border-white/18 bg-[#090e0c] p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="figma-modal-title" class="text-base font-mono font-semibold text-white">CONFIGURE FIGMA SLOT</h3>
-        <button id="figma-modal-close" type="button" class="text-[#8e9e97] hover:text-white p-1" aria-label="Close">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <form id="figma-form" class="space-y-3.5">
-        <input type="hidden" id="figma-slot-id" />
-        <div>
-          <label for="figma-title-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Design Title</label>
-          <input id="figma-title-input" type="text" required placeholder="e.g. POS Interface System" class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
-        </div>
-        <div>
-          <label for="figma-tag-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Tag</label>
-          <input id="figma-tag-input" type="text" placeholder="e.g. UI/UX • Prototype" class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
-        </div>
-        <div>
-          <label for="figma-desc-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Summary</label>
-          <textarea id="figma-desc-input" rows="2" placeholder="Brief summary of the design..." class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60"></textarea>
-        </div>
-        <div>
-          <label for="figma-url-input" class="block text-[11px] font-mono text-[#9aa8a2] mb-1">Figma URL (Optional)</label>
-          <input id="figma-url-input" type="url" placeholder="https://www.figma.com/design/..." class="w-full px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
-        </div>
-        <div class="flex items-center justify-between pt-2">
-          <button id="figma-reset-btn" type="button" class="text-[11px] font-mono text-rose-400 hover:text-rose-300">Reset Slot</button>
-          <div class="flex gap-2">
-            <button id="figma-cancel-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs border border-white/15 text-[#cbd5d1] hover:text-white">Cancel</button>
-            <button type="submit" class="cv-btn px-4 py-2 rounded-lg text-xs font-semibold">Save Design</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Floating WhatsApp Icon Button (Right Side) -->
   <a href="https://wa.me/923335510609?text=Hi%20Abdul%20Muaid%2C%20I%20viewed%20your%20Bio-Grid%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+92 333 5510609)"
@@ -1284,44 +1243,20 @@
     });
 
     // =========================================================================
-    // 4. EDITABLE FIGMA DESIGN SLOTS
+    // 4. FIGMA DESIGN SHOWCASE
     // =========================================================================
     const DEFAULT_FIGMA = [
       { id: "slot-1", label: "FIGMA DESIGN 01", title: "Aitemaad", tag: "Live Showcase", desc: "Responsive web design for Aitemaad, designed in Figma and deployed live on Netlify. Focuses on a clean layout, clear typography and reusable UI components across desktop and mobile.", url: "https://aitemaad.netlify.app/" },
-      { id: "slot-2", label: "FIGMA DESIGN 02", title: "ClipWave YT", tag: "Live Showcase", desc: "Dark-themed web design concept for ClipWave YT, a YouTube clipping and content tool. Designed in Figma and deployed live on Netlify, with a focus on a simple, clear user flow.", url: "https://clipwaveyt.netlify.app/" },
-      { id: "slot-3", label: "FIGMA DESIGN 03", title: "", tag: "Optional Slot", desc: "Optional third Figma showcase slot.", url: "" }
+      { id: "slot-2", label: "FIGMA DESIGN 02", title: "ClipWave YT", tag: "Live Showcase", desc: "Dark-themed web design concept for ClipWave YT, a YouTube clipping and content tool. Designed in Figma and deployed live on Netlify, with a focus on a simple, clear user flow.", url: "https://clipwaveyt.netlify.app/" }
     ];
 
     let figmaData = DEFAULT_FIGMA.map(x => ({ ...x }));
-    let showSlot3 = false;
-
-    try {
-      const saved = localStorage.getItem("abdul_muaid_figma_slots_v2");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.slots)) {
-          figmaData = parsed.slots.map(sl => {
-            const def = DEFAULT_FIGMA.find(d => d.id === sl.id);
-            return (def && sl.desc === "Live deployed web design showcase on Netlify. Click to explore or update description anytime.") ? { ...sl, desc: def.desc } : sl;
-          });
-        }
-        if (typeof parsed.showSlot3 === "boolean") showSlot3 = parsed.showSlot3;
-      }
-    } catch (e) {}
-
-    function saveFigma() {
-      try { localStorage.setItem("abdul_muaid_figma_slots_v2", JSON.stringify({ slots: figmaData, showSlot3 })); } catch (e) {}
-    }
-
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
     function renderFigma() {
       const grid = document.getElementById("figma-grid");
-      const tBtn = document.getElementById("toggle-slot-3-btn");
-      grid.className = showSlot3 ? "grid md:grid-cols-2 lg:grid-cols-3 gap-5" : "grid md:grid-cols-2 gap-5";
-      tBtn.textContent = showSlot3 ? "− Hide 3rd Figma Slot" : "+ Add 3rd Figma Slot";
 
       // Update hero quick-card descriptions
       const h1 = document.getElementById("hero-figma-1-desc");
@@ -1329,7 +1264,7 @@
       if (h1) h1.textContent = figmaData[0].desc;
       if (h2) h2.textContent = figmaData[1].desc;
 
-      const list = showSlot3 ? figmaData : figmaData.slice(0, 2);
+      const list = figmaData;
       grid.innerHTML = list.map(slot => {
         const filled = Boolean(slot.title);
         return `
@@ -1353,55 +1288,7 @@
         `;
       }).join("");
 
-      grid.querySelectorAll(".edit-figma-btn").forEach(b => b.addEventListener("click", () => openFigmaModal(b.dataset.editSlot)));
     }
-
-    document.getElementById("toggle-slot-3-btn").addEventListener("click", () => {
-      showSlot3 = !showSlot3; saveFigma(); renderFigma();
-    });
-
-    const figmaModal = document.getElementById("figma-modal");
-    function openFigmaModal(id) {
-      const slot = figmaData.find(s => s.id === id);
-      if (!slot) return;
-      document.getElementById("figma-slot-id").value = slot.id;
-      document.getElementById("figma-modal-title").textContent = `CONFIGURE ${slot.label}`;
-      document.getElementById("figma-title-input").value = slot.title || "";
-      document.getElementById("figma-tag-input").value = slot.tag || "";
-      document.getElementById("figma-desc-input").value = slot.desc || "";
-      document.getElementById("figma-url-input").value = slot.url || "";
-      figmaModal.classList.remove("hidden");
-    }
-    function closeFigmaModal() { figmaModal.classList.add("hidden"); }
-
-    document.getElementById("figma-modal-close").addEventListener("click", closeFigmaModal);
-    document.getElementById("figma-cancel-btn").addEventListener("click", closeFigmaModal);
-    figmaModal.addEventListener("click", (e) => { if (e.target === figmaModal) closeFigmaModal(); });
-
-    document.getElementById("figma-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const id = document.getElementById("figma-slot-id").value;
-      const idx = figmaData.findIndex(s => s.id === id);
-      if (idx === -1) return;
-      figmaData[idx] = {
-        ...figmaData[idx],
-        title: document.getElementById("figma-title-input").value.trim(),
-        tag: document.getElementById("figma-tag-input").value.trim() || "UI/UX",
-        desc: document.getElementById("figma-desc-input").value.trim(),
-        url: document.getElementById("figma-url-input").value.trim()
-      };
-      saveFigma(); renderFigma(); closeFigmaModal(); showToast("FIGMA SLOT UPDATED");
-    });
-
-    document.getElementById("figma-reset-btn").addEventListener("click", () => {
-      const id = document.getElementById("figma-slot-id").value;
-      const def = DEFAULT_FIGMA.find(s => s.id === id);
-      const idx = figmaData.findIndex(s => s.id === id);
-      if (def && idx !== -1) {
-        figmaData[idx] = { ...def };
-        saveFigma(); renderFigma(); closeFigmaModal(); showToast("FIGMA SLOT RESET");
-      }
-    });
 
     renderFigma();
 
@@ -1443,7 +1330,7 @@
         id: "greeting",
         keys: ["hi", "hello", "hey", "salam", "assalam", "good morning", "good evening", "yo"],
         exactOnly: true,
-        answer: () => "Hello! I'm Abdul Muaid's CV & portfolio assistant. Ask me anything about his work at Eposmatic, his Software Developer Internship, E-Commerce Final Year Project, tech stack, education, Figma slots, or how to contact him.",
+        answer: () => "Hello! I'm Abdul Muaid's CV & portfolio assistant. Ask me anything about his work at Eposmatic, his Software Developer Internship, E-Commerce Final Year Project, tech stack, education, Figma designs, or how to contact him.",
         actions: [{ label: "Download CV", fn: "cv" }, { label: "WhatsApp", href: "https://wa.me/923335510609", ext: true }]
       },
       {
@@ -1491,14 +1378,8 @@
       {
         id: "figma",
         keys: ["figma", "design", "ui", "ux", "prototype", "wireframe", "slot", "mockup"],
-        answer: () => {
-          const filled = figmaData.slice(0, showSlot3 ? 3 : 2).filter(s => s.title);
-          if (filled.length === 0) {
-            return `There are currently ${showSlot3 ? 3 : 2} reserved Figma design slots ready on this portfolio. Click any Figma slot card to paste a Figma URL, title, category tag, and description.`;
-          }
-          return "Current Figma designs added:\n" + filled.map(s => `• ${s.label}: ${s.title}${s.url ? " (" + s.url + ")" : ""}`).join("\n");
-        },
-        actions: [{ label: "Open Figma Slots", href: "#figma" }]
+        answer: () => "Figma / web design work:\n" + figmaData.map(s => `• ${s.title} — ${s.desc}${s.url ? " (" + s.url + ")" : ""}`).join("\n"),
+        actions: [{ label: "Open Figma Designs", href: "#figma" }]
       },
       {
         id: "contact",
@@ -1615,7 +1496,7 @@
           };
         }
         return {
-          text: "I searched Abdul Muaid's entire CV and portfolio, but didn't find an exact match for that phrase. Try asking about:\n• His current role at Eposmatic\n• Software Developer Internship\n• E-Commerce Final Year Project\n• Specific skills (PHP, Java, Spring Boot, MySQL, React, etc.)\n• Education history, Figma slots, or WhatsApp contact",
+          text: "I searched Abdul Muaid's entire CV and portfolio, but didn't find an exact match for that phrase. Try asking about:\n• His current role at Eposmatic\n• Software Developer Internship\n• E-Commerce Final Year Project\n• Specific skills (PHP, Java, Spring Boot, MySQL, React, etc.)\n• Education history, Figma designs, or WhatsApp contact",
           actions: [{ label: "Download CV (PDF)", fn: "cv" }, { label: "WhatsApp", href: "https://wa.me/923335510609", ext: true }]
         };
       }
@@ -1684,8 +1565,6 @@
         aiDock.classList.remove("hidden");
         aiDock.classList.add("flex");
         setTimeout(() => aiInput.focus(), 40);
-      } else if (e.key === "Escape") {
-        closeFigmaModal();
       }
     });
 
