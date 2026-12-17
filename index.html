@@ -401,8 +401,7 @@
             </div>
             <div class="flex flex-wrap gap-1 mt-3">
               <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
-              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Click to Edit</span>
-            </div>
+                </div>
           </button>
 
           <!-- Card 4: Quick Preview of Figma 02 -->
@@ -1289,8 +1288,8 @@
     // 4. EDITABLE FIGMA DESIGN SLOTS
     // =========================================================================
     const DEFAULT_FIGMA = [
-      { id: "slot-1", label: "FIGMA DESIGN 01", title: "Aitemaad", tag: "Live Showcase", desc: "Live deployed web design showcase on Netlify. Click to explore or update description anytime.", url: "https://aitemaad.netlify.app/" },
-      { id: "slot-2", label: "FIGMA DESIGN 02", title: "ClipWave YT", tag: "Live Showcase", desc: "Live deployed web design showcase on Netlify. Click to explore or update description anytime.", url: "https://clipwaveyt.netlify.app/" },
+      { id: "slot-1", label: "FIGMA DESIGN 01", title: "Aitemaad", tag: "Live Showcase", desc: "Responsive web design for Aitemaad, designed in Figma and deployed live on Netlify. Focuses on a clean layout, clear typography and reusable UI components across desktop and mobile.", url: "https://aitemaad.netlify.app/" },
+      { id: "slot-2", label: "FIGMA DESIGN 02", title: "ClipWave YT", tag: "Live Showcase", desc: "Dark-themed web design concept for ClipWave YT, a YouTube clipping and content tool. Designed in Figma and deployed live on Netlify, with a focus on a simple, clear user flow.", url: "https://clipwaveyt.netlify.app/" },
       { id: "slot-3", label: "FIGMA DESIGN 03", title: "", tag: "Optional Slot", desc: "Optional third Figma showcase slot.", url: "" }
     ];
 
@@ -1301,7 +1300,12 @@
       const saved = localStorage.getItem("abdul_muaid_figma_slots_v2");
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.slots)) figmaData = parsed.slots;
+        if (Array.isArray(parsed.slots)) {
+          figmaData = parsed.slots.map(sl => {
+            const def = DEFAULT_FIGMA.find(d => d.id === sl.id);
+            return (def && sl.desc === "Live deployed web design showcase on Netlify. Click to explore or update description anytime.") ? { ...sl, desc: def.desc } : sl;
+          });
+        }
         if (typeof parsed.showSlot3 === "boolean") showSlot3 = parsed.showSlot3;
       }
     } catch (e) {}
@@ -1323,8 +1327,8 @@
       // Update hero quick-card descriptions
       const h1 = document.getElementById("hero-figma-1-desc");
       const h2 = document.getElementById("hero-figma-2-desc");
-      if (h1) h1.textContent = figmaData[0].title ? `${figmaData[0].title} — ${figmaData[0].url || figmaData[0].desc}` : figmaData[0].desc;
-      if (h2) h2.textContent = figmaData[1].title ? `${figmaData[1].title} — ${figmaData[1].url || figmaData[1].desc}` : figmaData[1].desc;
+      if (h1) h1.textContent = figmaData[0].desc;
+      if (h2) h2.textContent = figmaData[1].desc;
 
       const list = showSlot3 ? figmaData : figmaData.slice(0, 2);
       grid.innerHTML = list.map(slot => {
