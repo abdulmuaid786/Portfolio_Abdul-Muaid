@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Muaid — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="crosshair-on selection:bg-emerald-400/25 selection:text-white">
+
+  <div class="micro-grid"></div>
+  <canvas id="neural-canvas" aria-label="Interactive Neuralink cuttable fiber mesh"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Surgical Crosshair Reticle + Live Telemetry -->
+  <div id="reticle">
+    <div id="reticle-cross"></div>
+    <div id="reticle-hud">
+      <div id="hud-coords">CROSSHAIR // 0, 0</div>
+      <div id="hud-status">SYNAPSE_STABLE</div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar fixed top-0 inset-x-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex flex-col shrink-0 leading-tight group">
+        <span class="font-mono text-sm sm:text-base font-semibold tracking-wider text-white group-hover:text-emerald-300 transition">ABDUL MUAID</span>
+        <span class="font-mono text-[10px] text-[#7c8b85] tracking-widest">NEURO-PORTFOLIO // SYS.01</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-[11px] tracking-wider text-[#9aa8a2]">
+        <a href="#hero" class="hover:text-white transition">[01 // WORK]</a>
+        <a href="#experience" class="hover:text-white transition">[02 // SYSTEMS]</a>
+        <a href="#skills" class="hover:text-white transition">[03 // TECH STACK]</a>
+        <a href="#figma" class="hover:text-white transition">[04 // FIGMA]</a>
+        <a href="#education" class="hover:text-white transition">[05 // ARCHIVE]</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="ai-toggle-top" type="button" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-[11px] font-mono text-[#d6dfd9] hover:border-emerald-400/50 hover:text-white transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          AI Search
+        </button>
+
+        <button id="download-cv-top" type="button" class="cv-btn inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="leading-none">
+            <span class="block text-xs font-semibold">Download CV</span>
+            <span class="block font-mono text-[9px] text-neutral-600 mt-0.5">PDF // 145 KB</span>
+          </span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-white/15 bg-white/5 text-[#cbd5d1] hover:text-white" aria-label="Menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#060908]/96 px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+        <a href="#hero" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[01 // WORK]</a>
+        <a href="#experience" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[02 // SYSTEMS]</a>
+        <a href="#skills" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[03 // STACK]</a>
+        <a href="#figma" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[04 // FIGMA]</a>
+        <a href="#education" class="mobile-nav px-3 py-2 rounded bg-white/5 text-[#d6dfd9]">[05 // ARCHIVE]</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Docked Bio-Grid AI Assistant Panel (Desktop XL docked like mockup #4, Drawer on smaller screens) -->
+  <aside id="ai-dock" class="ai-dock hidden xl:flex flex-col fixed top-20 left-5 bottom-5 w-[310px] z-40 rounded-xl border border-white/14 bg-[#070b0a]/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+    <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span class="font-mono text-[11px] font-medium tracking-wider text-white">AI ASSISTANT // CV SEARCH</span>
+      </div>
+      <button id="ai-close-btn" type="button" class="xl:hidden text-[#8e9e97] hover:text-white p-1" aria-label="Close AI Search">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Search Input right at top (matching Bio-Grid Console layout) -->
+    <form id="ai-form" class="p-3 border-b border-white/10">
+      <div class="flex gap-1.5">
+        <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about Abdul's CV..."
+               class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[#040606] border border-white/15 text-xs text-white placeholder-[#687570] focus:outline-none focus:border-emerald-400/60" />
+        <button type="submit" class="px-2.5 py-2 rounded-lg bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/25 font-mono text-[11px] shrink-0 transition">RUN</button>
+      </div>
+      <div class="mt-2.5 flex flex-col gap-1 font-mono text-[11px] text-[#9aa8a2]">
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="What is your tech stack?">[Core Stack]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Tell me about Eposmatic">[Eposmatic POS Role]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Show E-Commerce project">[E-Commerce Project]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="Education history">[Education Summary]</button>
+        <button type="button" class="ai-chip text-left px-2 py-1 rounded hover:bg-white/5 hover:text-emerald-300 transition" data-q="How can I contact you?">[Contact / WhatsApp]</button>
+      </div>
+    </form>
+
+    <!-- Indexed Readout Output -->
+    <div id="ai-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs leading-relaxed"></div>
+
+    <div class="px-4 py-2 border-t border-white/10 font-mono text-[10px] text-[#6d7c76] flex items-center justify-between bg-white/[0.015]">
+      <span>INDEXED: 100% // READY</span>
+      <span class="text-emerald-400">⌘K</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area (padded on XL to sit cleanly beside the docked AI console) -->
+  <main class="content-layer pt-16 xl:pl-[340px]">
+
+    <!-- HERO + 4-CARD SHOWCASE (Mirrors Bio-Grid Console layout) -->
+    <section id="hero" class="min-h-[calc(100vh-4rem)] max-w-[1140px] mx-auto px-4 sm:px-8 py-10 flex flex-col justify-between">
+      <!-- Subtle Neural Controls Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] text-[#8e9e97]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Move cursor across fibers to sever &amp; inspect synapses</span>
+        </div>
+
+        <div class="mesh-bar inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/12 bg-[#070b0a]/80 font-mono text-[10px]">
+          <button id="cut-toggle-btn" type="button" class="px-2 py-1 rounded border border-emerald-400/40 bg-emerald-400/12 text-emerald-300 transition">Cut Mode: <span id="cut-label">ON</span></button>
+          <button id="reknit-btn" type="button" class="px-2 py-1 rounded border border-white/15 text-[#cbd5d1] hover:text-white hover:border-white/35 transition">Reconnect All</button>
+        </div>
+      </div>
+
+      <!-- Hero Headline -->
+      <div class="my-auto py-12 sm:py-16">
+        <h1 class="text-5xl sm:text-7xl lg:text-[78px] font-bold tracking-tight text-white leading-[0.98] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+          Abdul Muaid
+        </h1>
+        <p class="mt-3 text-xl sm:text-2xl font-light text-[#b5c3bd] tracking-tight">
+          Full-Stack Web &amp; POS Systems
+        </p>
+        <div class="mt-4 font-mono text-[11px] text-[#7c8b85] tracking-wider uppercase flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span>ISLAMABAD, PK</span>
+          <span>•</span>
+          <span>PHP / JAVA / SPRING BOOT / MYSQL</span>
+          <span>•</span>
+          <span id="synapse-stat" class="text-emerald-400">SYS_ACTIVE</span>
+        </div>
+        <p class="mt-1.5 font-mono text-[10px] text-[#5e6c66] tracking-wider uppercase">
+          COMPUTER SCIENCE GRADUATE (CUST) • EPOSMATIC POS &amp; IT SUPPORT • MERN-STYLE INTERACTIVE CONSOLE
+        </p>
+      </div>
+
+      <!-- Signature 4-Card Row (Eposmatic POS, E-Commerce, FIGMA 01, FIGMA 02) -->
+      <div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Card 1 -->
+          <a href="#experience" class="console-card rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">Eposmatic POS</h2>
+                <span class="font-mono text-[9px] text-emerald-400 shrink-0">LIVE</span>
+              </div>
+              <p class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Data Entry &amp; IT Support Specialist (2025 – Present). POS setup &amp; remote troubleshooting.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">POS Support</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">IT Support</span>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#projects" class="console-card rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">E-Commerce System</h2>
+                <span class="font-mono text-[9px] text-[#9aa8a2] shrink-0">FYP</span>
+              </div>
+              <p class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Full-stack platform with auth, role-based access, CRUD, and responsive admin dashboard.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">PHP</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Spring Boot</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">MySQL</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Quick Preview of Figma 01 -->
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">FIGMA 01 • Aitemaad</h2>
+                <span class="font-mono text-[9px] text-emerald-400/80 shrink-0">SLOT</span>
+              </div>
+              <p id="hero-figma-1-desc" class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Reserved space for your first Figma design link &amp; prototype notes.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
+                </div>
+          </a>
+
+          <!-- Card 4: Quick Preview of Figma 02 -->
+          <a href="#figma" class="quick-figma-card console-card text-left rounded-xl p-4 flex flex-col justify-between min-h-[154px]">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">FIGMA 02 • ClipWave YT</h2>
+                <span class="font-mono text-[9px] text-emerald-400/80 shrink-0">SLOT</span>
+              </div>
+              <p id="hero-figma-2-desc" class="text-[11px] text-[#8e9e97] mt-1 leading-relaxed">Reserved space for your second Figma design link &amp; case study.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-3">
+              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#b7c4be]">Figma</span>
+              </div>
+          </a>
+        </div>
+
+        <!-- Bottom-left WhatsApp Bar (matching mockup #4) -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <a href="https://wa.me/923335510609?text=Hi%20Abdul%20Muaid%2C%20I%20viewed%20your%20Bio-Grid%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-emerald-400/35 bg-[#0a1712]/90 text-emerald-300 hover:bg-emerald-500/20 hover:text-white font-mono text-xs transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            <span>WhatsApp // Contact Abdul</span>
+          </a>
+
+          <span class="font-mono text-[11px] text-[#6d7c76]">abdulmuaid786@gmail.com • +92 333 5510609</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & SYSTEMS SECTION -->
+    <section id="experience" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="mb-8">
+        <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[02 // SYSTEMS &amp; EXPERIENCE]</span>
+        <h2 class="text-3xl font-bold text-white mt-1.5">Operational &amp; Engineering Experience</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <article class="console-card rounded-xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">2025 – Present</span>
+            <span class="font-mono text-[10px] text-[#7c8b85]">FULL-TIME</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Data Entry &amp; IT Support Specialist</h3>
+          <p class="text-sm text-emerald-300/90 mt-0.5">Eposmatic (POS Software Company)</p>
+          <ul class="mt-4 space-y-2 text-sm text-[#b9c6c0] leading-relaxed">
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Provide technical support and troubleshoot POS software issues.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Configure POS systems, users, products, printers, and system settings.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Perform accurate data entry and maintain business records.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Support customers remotely and coordinate with technical teams.</span></li>
+          </ul>
+        </article>
+
+        <article class="console-card rounded-xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded border border-white/15 bg-white/5 text-[#d1dad6]">Apr 2024 – Aug 2024</span>
+            <span class="font-mono text-[10px] text-[#7c8b85]">INTERNSHIP</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Software Developer Intern</h3>
+          <p class="text-sm text-[#9aa8a2] mt-0.5">Backend &amp; Web Development</p>
+          <ul class="mt-4 space-y-2 text-sm text-[#b9c6c0] leading-relaxed">
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Developed backend modules using Core PHP and MySQL.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Built CRUD functionality and responsive admin dashboards.</span></li>
+            <li class="flex gap-2"><span class="text-emerald-400 font-mono">›</span><span>Assisted in testing, debugging, and deployment.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT SECTION -->
+    <section id="projects" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-12">
+      <article class="console-card rounded-2xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-[10px] px-2.5 py-1 rounded border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 uppercase">Final Year Project</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mt-3">E-Commerce Management System</h3>
+          <p class="mt-3 text-sm text-[#b9c6c0] leading-relaxed">
+            Developed a full-stack e-commerce management system with secure authentication, role-based access, and an admin dashboard. Built responsive user interfaces, implemented CRUD operations, integrated MySQL databases, and developed backend functionality using Core PHP and Spring Boot. Contributed to database design, testing, debugging, and deployment.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">PHP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Java</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Spring Boot</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">MySQL</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">HTML5</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">CSS3</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">JavaScript</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/12 text-[#d6dfd9]">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-white/12 bg-[#040706]/95 overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-white/10 font-mono text-[10px] text-[#7c8b85] flex items-center justify-between">
+              <span>system.spec.ts</span>
+              <span class="text-emerald-400">READY</span>
+            </div>
+            <pre class="p-4 text-[11px] font-mono leading-relaxed text-[#c9d5d0] overflow-x-auto"><code><span class="text-emerald-400">export const</span> fyp = {
+  name: <span class="text-white">"E-Commerce Management"</span>,
+  auth: <span class="text-white">"Role-Based Access"</span>,
+  backend: [<span class="text-white">"Core PHP"</span>, <span class="text-white">"Spring Boot"</span>],
+  db: <span class="text-white">"MySQL"</span>,
+  ui: [<span class="text-white">"HTML5"</span>, <span class="text-white">"JS"</span>, <span class="text-white">"Tailwind"</span>],
+  panel: <span class="text-white">"Admin Dashboard + CRUD"</span>
+};</code></pre>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION (Upgraded Bio-Grid Matrix + Interactive Inspector) -->
+    <section id="skills" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[03 // TECH STACK &amp; CORE]</span>
+          <h2 class="text-3xl font-bold text-white mt-1.5">Technical &amp; Core Skills</h2>
+          <p class="text-xs sm:text-sm text-[#8e9e97] mt-1">Click any skill to inspect where it's applied across Abdul's CV, or filter by domain.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <input id="skill-search" type="text" placeholder="Filter skills..."
+                   class="w-40 sm:w-44 pl-3 pr-3 py-1.5 rounded-lg bg-[#050807] border border-white/15 text-xs font-mono text-white placeholder-[#5e6c66] focus:outline-none focus:border-emerald-400/60" />
+          </div>
+          <div id="skill-filters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="all" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] pill-active transition">All</button>
+            <button type="button" data-filter="Languages" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Languages</button>
+            <button type="button" data-filter="Frameworks" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Frameworks</button>
+            <button type="button" data-filter="Database" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Database</button>
+            <button type="button" data-filter="Tools" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Tools</button>
+            <button type="button" data-filter="Core Skills" class="skill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono border border-white/15 text-[#b7c4be] hover:text-white transition">Core</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Counters Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5 font-mono">
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">LANGUAGES</span>
+          <span class="text-sm font-semibold text-white">05</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">FRAMEWORKS</span>
+          <span class="text-sm font-semibold text-white">02</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">DATABASE</span>
+          <span class="text-sm font-semibold text-white">01</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-[10px] text-[#7c8b85]">TOOLS</span>
+          <span class="text-sm font-semibold text-white">06</span>
+        </div>
+        <div class="console-card rounded-lg px-3.5 py-2.5 flex items-center justify-between col-span-2 sm:col-span-1">
+          <span class="text-[10px] text-[#7c8b85]">CORE OPS</span>
+          <span class="text-sm font-semibold text-emerald-400">07</span>
+        </div>
+      </div>
+
+      <!-- Grouped Bio-Grid Skills Matrix -->
+      <div id="skills-container" class="space-y-4"></div>
+
+      <!-- Interactive Skill Telemetry Inspector -->
+      <div id="skill-inspector" class="mt-4 console-card rounded-xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-emerald-400/25">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 font-mono text-[10px] text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="insp-cat">SELECTED // SYSTEM_READY</span>
+          </div>
+          <p id="insp-title" class="text-sm font-semibold text-white mt-0.5">Select any skill chip above to inspect CV context</p>
+          <p id="insp-detail" class="text-xs text-[#8e9e97] mt-0.5">All 21 skills are directly verified from Abdul Muaid's uploaded CV.</p>
+        </div>
+        <button id="insp-ask-ai" type="button" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg font-mono text-[11px] border border-emerald-400/40 bg-emerald-400/12 text-emerald-300 hover:bg-emerald-400/22 transition">
+          [ Ask AI About Skill ]
+        </button>
+      </div>
+    </section>
+
+    <!-- FIGMA DESIGN SHOWCASE -->
+    <section id="figma" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[04 // FIGMA DESIGNS]</span>
+          <h2 class="text-3xl font-bold text-white mt-1.5">Figma Design Showcase</h2>
+          <p class="text-sm text-[#8e9e97] mt-1">Live web designs created in Figma and deployed on Netlify.</p>
+        </div>
+      </div>
+
+      <div id="figma-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="max-w-[1140px] mx-auto px-4 sm:px-8 py-16">
+      <div class="mb-8">
+        <span class="font-mono text-[11px] text-emerald-400 tracking-wider uppercase">[05 // ARCHIVE]</span>
+        <h2 class="text-3xl font-bold text-white mt-1.5">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2020 – 2024</span>
+          <h3 class="text-base font-bold text-white mt-2">Capital University of Science &amp; Technology</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ADP in Computer Science</p>
+        </div>
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2018 – 2020</span>
+          <h3 class="text-base font-bold text-white mt-2">Punjab Group of Colleges</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ACS</p>
+        </div>
+        <div class="console-card rounded-xl p-5">
+          <span class="font-mono text-[11px] text-emerald-400">2016 – 2018</span>
+          <h3 class="text-base font-bold text-white mt-2">Islamabad Model College for Boys F-8/4</h3>
+          <p class="text-xs text-[#9aa8a2] mt-1">ICS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-[1140px] mx-auto px-4 sm:px-8 pt-6 pb-16">
+      <div class="console-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] text-emerald-400">// DIRECT_CHANNELS</p>
+          <p class="text-lg font-bold text-white mt-1">Open for software development &amp; IT/POS support roles.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+          <a href="mailto:abdulmuaid786@gmail.com" class="px-3.5 py-2 rounded-lg border border-white/15 bg-white/5 text-[#d6dfd9] hover:text-white hover:border-white/35 transition">abdulmuaid786@gmail.com</a>
+          <a href="https://wa.me/923335510609" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20 transition">+92 333 5510609</a>
+          <a href="https://www.linkedin.com/in/abdul-muaid-819646392" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-white/15 bg-white/5 text-[#d6dfd9] hover:text-white hover:border-white/35 transition">LinkedIn ↗</a>
+        </div>
+      </div>
+      <p class="text-center font-mono text-[10px] text-[#5c6a64] mt-5">© 2026 Abdul Muaid — Bio-Grid Console Portfolio</p>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp Icon Button (Right Side) -->
+  <a href="https://wa.me/923335510609?text=Hi%20Abdul%20Muaid%2C%20I%20viewed%20your%20Bio-Grid%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+92 333 5510609)"
+     class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-500 text-[#03120b] hover:bg-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.45)] hover:scale-105 transition-all flex items-center justify-center">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+  </a>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg font-mono text-[11px] bg-[#0a120f]/95 border border-emerald-400/40 text-emerald-200 shadow-xl opacity-0 pointer-events-none transition-opacity duration-250"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/neural-mesh.js"></script>
+  <script src="js/figma.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
